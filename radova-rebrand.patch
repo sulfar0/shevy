@@ -1,0 +1,2630 @@
+diff --git a/Shelly.Notifications.Zig/src/main.zig b/Shelly.Notifications.Zig/src/main.zig
+index 05ec6638..32fdcc34 100644
+--- a/Shelly.Notifications.Zig/src/main.zig
++++ b/Shelly.Notifications.Zig/src/main.zig
+@@ -331,8 +331,8 @@ const Worker = struct {
+ 
+ fn getIconsToUse(config: *ShellyConfig) IconsToUse {
+     const conf = config.get() catch return .{
+-        .icon_name = "shelly-tray",
+-        .attention_icon_name = "shelly-update",
++        .icon_name = "radova-tray",
++        .attention_icon_name = "radova-update",
+     };
+ 
+     if (conf.TrayIconPath.len > 0 or conf.TrayUpdatesIconPath.len > 0) {
+@@ -344,14 +344,14 @@ fn getIconsToUse(config: *ShellyConfig) IconsToUse {
+ 
+     if (conf.UseSymbolicTray) {
+         return .{
+-            .icon_name = "shelly-shell-symbolic",
+-            .attention_icon_name = "shelly-updates-symbolic",
++            .icon_name = "radova-shell-symbolic",
++            .attention_icon_name = "radova-updates-symbolic",
+         };
+     }
+ 
+     return .{
+-        .icon_name = "shelly-tray",
+-        .attention_icon_name = "shelly-update",
++        .icon_name = "radova-tray",
++        .attention_icon_name = "radova-update",
+     };
+ }
+ 
+diff --git a/Shelly.Ui.Gtk/po/id.po b/Shelly.Ui.Gtk/po/id.po
+index 41c55ed0..3a98a797 100644
+--- a/Shelly.Ui.Gtk/po/id.po
++++ b/Shelly.Ui.Gtk/po/id.po
+@@ -66,8 +66,8 @@ msgstr "Konfirmasi"
+ msgid "Permissions unavailable"
+ msgstr "Izin tidak tersedia"
+ 
+-msgid "Shelly could not read the permissions for this app."
+-msgstr "Shelly tidak dapat membaca izin aplikasi ini."
++msgid "Radova Package Manager could not read the permissions for this app."
++msgstr "Radova Package Manager tidak dapat membaca izin aplikasi ini."
+ 
+ msgid "No special permissions requested"
+ msgstr "Tidak ada izin khusus yang diminta"
+@@ -82,10 +82,10 @@ msgid "Warnings"
+ msgstr "Peringatan"
+ 
+ msgid ""
+-"These commands fetch and execute code outside of Shelly and libalpm's "
++"These commands fetch and execute code outside of Radova Package Manager and libalpm's "
+ "control. Review them before continuing."
+ msgstr ""
+-"Perintah ini mengambil dan menjalankan kode di luar kendali Shelly dan "
++"Perintah ini mengambil dan menjalankan kode di luar kendali Radova Package Manager dan "
+ "libalpm. Tinjau perintah tersebut sebelum melanjutkan."
+ 
+ msgid "Source Files"
+@@ -95,7 +95,7 @@ msgid "polkit is required"
+ msgstr "polkit diperlukan"
+ 
+ msgid ""
+-"Shelly's GUI needs <b>polkit</b> installed and running to authorize "
++"Radova Package Manager's GUI needs <b>polkit</b> installed and running to authorize "
+ "privileged actions, but it wasn't found on the system bus.\n"
+ "\n"
+ "Install and enable it, then retry.\n"
+@@ -103,7 +103,7 @@ msgid ""
+ "<a href=\"https://www.seafoam-labs.org/shelly-alpm/docs/polkit/\">seafoam-"
+ "labs.org/shelly-alpm/docs/polkit</a>"
+ msgstr ""
+-"Antarmuka grafis Shelly memerlukan <b>polkit</b> yang terpasang dan berjalan "
++"Antarmuka grafis Radova Package Manager memerlukan <b>polkit</b> yang terpasang dan berjalan "
+ "untuk mengotorisasi tindakan dengan hak istimewa, tetapi polkit tidak "
+ "ditemukan pada bus sistem.\n"
+ "\n"
+@@ -465,8 +465,8 @@ msgstr "Perbaiki pemasangan Flatpak (Eksperimental)"
+ msgid "About"
+ msgstr "Tentang"
+ 
+-msgid "Shelly"
+-msgstr "Shelly"
++msgid "Radova Package Manager"
++msgstr "Radova Package Manager"
+ 
+ msgid "Install Optional Deps"
+ msgstr "Pasang Dependensi Opsional"
+@@ -570,8 +570,8 @@ msgstr "Tidak ada rekomendasi yang ditemukan"
+ msgid "Check your internet connection and try again."
+ msgstr "Periksa koneksi internet dan coba lagi."
+ 
+-msgid "Shelly Search"
+-msgstr "Pencarian Shelly"
++msgid "Radova Search"
++msgstr "Pencarian Radova"
+ 
+ msgid "Search standard repositories, AUR and Flatpak"
+ msgstr "Cari di repositori standar, AUR, dan Flatpak"
+@@ -613,16 +613,16 @@ msgstr "Umum"
+ msgid "Language"
+ msgstr "Bahasa"
+ 
+-msgid "Language for Shelly's menus and messages."
+-msgstr "Bahasa untuk menu dan pesan Shelly."
++msgid "Language for Radova Package Manager's menus and messages."
++msgstr "Bahasa untuk menu dan pesan Radova Package Manager."
+ 
+ msgid "Software sources"
+ msgstr "Sumber perangkat lunak"
+ 
+ msgid ""
+-"Choose which kinds of software Shelly shows. You can change this at any time."
++"Choose which kinds of software Radova Package Manager shows. You can change this at any time."
+ msgstr ""
+-"Pilih jenis perangkat lunak yang ditampilkan Shelly. Pengaturan ini dapat "
++"Pilih jenis perangkat lunak yang ditampilkan Radova Package Manager. Pengaturan ini dapat "
+ "diubah kapan saja."
+ 
+ msgid "Enable AUR"
+@@ -662,10 +662,10 @@ msgid "Update notifications"
+ msgstr "Notifikasi pembaruan"
+ 
+ msgid ""
+-"Shelly can check for updates in the background and let you know from the "
++"Radova Package Manager can check for updates in the background and let you know from the "
+ "system tray."
+ msgstr ""
+-"Shelly dapat memeriksa pembaruan di latar belakang dan memberi tahu melalui "
++"Radova Package Manager dapat memeriksa pembaruan di latar belakang dan memberi tahu melalui "
+ "baki sistem."
+ 
+ msgid "Enable Tray Icon"
+@@ -695,8 +695,8 @@ msgstr "Periksa pada hari dan waktu yang dipilih, bukan setiap beberapa jam."
+ msgid "Weekly Schedule"
+ msgstr "Jadwal Mingguan"
+ 
+-msgid "Days and time when Shelly checks for updates."
+-msgstr "Hari dan waktu ketika Shelly memeriksa pembaruan."
++msgid "Days and time when Radova Package Manager checks for updates."
++msgstr "Hari dan waktu ketika Radova Package Manager memeriksa pembaruan."
+ 
+ msgid "Sun"
+ msgstr "Min"
+@@ -735,7 +735,7 @@ msgid "Tray update with UI"
+ msgstr "Pembaruan dari baki melalui antarmuka grafis"
+ 
+ msgid ""
+-"Run updates started from the tray in the Shelly window instead of a terminal."
++"Run updates started from the tray in the Radova Package Manager window instead of a terminal."
+ msgstr "Jalankan pembaruan dari baki di jendela Shelly, bukan di terminal."
+ 
+ msgid "Update terminal"
+@@ -757,10 +757,10 @@ msgid "Use Symbolic Tray Icon"
+ msgstr "Gunakan Ikon Baki Simbolis"
+ 
+ msgid ""
+-"If enabled, Shelly will use a symbolic SVG icon instead of the default image "
++"If enabled, Radova Package Manager will use a symbolic SVG icon instead of the default image "
+ "one."
+ msgstr ""
+-"Jika diaktifkan, Shelly menggunakan ikon SVG simbolis alih-alih gambar "
++"Jika diaktifkan, Radova Package Manager menggunakan ikon SVG simbolis alih-alih gambar "
+ "bawaan."
+ 
+ msgid "Tray Icon"
+@@ -790,8 +790,8 @@ msgstr "Tampilan"
+ msgid "Theme"
+ msgstr "Tema"
+ 
+-msgid "Use Shelly's colors or your desktop's colors."
+-msgstr "Gunakan warna Shelly atau warna desktop."
++msgid "Use Radova Package Manager's colors or your desktop's colors."
++msgstr "Gunakan warna Radova Package Manager atau warna desktop."
+ 
+ msgid "Color variant"
+ msgstr "Varian warna"
+@@ -803,10 +803,10 @@ msgid "Icons Enabled"
+ msgstr "Aktifkan Ikon"
+ 
+ msgid ""
+-"If enabled, Shelly will use appstream icons in the package list and details "
++"If enabled, Radova Package Manager will use appstream icons in the package list and details "
+ "pages."
+ msgstr ""
+-"Jika diaktifkan, Shelly menggunakan ikon AppStream pada daftar paket dan "
++"Jika diaktifkan, Radova Package Manager menggunakan ikon AppStream pada daftar paket dan "
+ "halaman detail."
+ 
+ msgid "Layout"
+@@ -815,8 +815,8 @@ msgstr "Tata Letak"
+ msgid "Default page"
+ msgstr "Halaman bawaan"
+ 
+-msgid "The page Shelly opens on."
+-msgstr "Halaman yang dibuka saat Shelly dijalankan."
++msgid "The page Radova Package Manager opens on."
++msgstr "Halaman yang dibuka saat Radova Package Manager dijalankan."
+ 
+ msgid "Navigation style"
+ msgstr "Gaya navigasi"
+@@ -829,22 +829,22 @@ msgstr "Gunakan Bilah Judul Sistem"
+ 
+ msgid ""
+ "If enabled, the desktop draws the window title bar and its buttons instead "
+-"of Shelly."
++"of Radova Package Manager."
+ msgstr ""
+ "Jika diaktifkan, desktop menggambar bilah judul jendela beserta tombolnya, "
+-"bukan Shelly."
++"bukan Radova Package Manager."
+ 
+-msgid "Applies after restarting Shelly."
+-msgstr "Berlaku setelah Shelly dimulai ulang."
++msgid "Applies after restarting Radova Package Manager."
++msgstr "Berlaku setelah Radova Package Manager dimulai ulang."
+ 
+ msgid "Rounded Window Corners"
+ msgstr "Sudut Jendela Membulat"
+ 
+ msgid ""
+-"If enabled, Shelly rounds the corners of the windows it draws. A desktop "
++"If enabled, Radova Package Manager rounds the corners of the windows it draws. A desktop "
+ "that draws the title bar sets its own corners."
+ msgstr ""
+-"Jika diaktifkan, Shelly membulatkan sudut jendela yang digambarnya. Desktop "
++"Jika diaktifkan, Radova Package Manager membulatkan sudut jendela yang digambarnya. Desktop "
+ "yang menggambar bilah judul menentukan sudutnya sendiri."
+ 
+ msgid "Advanced"
+@@ -870,8 +870,8 @@ msgstr "Hapus juga berkas konfigurasi aplikasi saat mencopotnya."
+ msgid "Search and AUR"
+ msgstr "Pencarian dan AUR"
+ 
+-msgid "Enable Shelly Search"
+-msgstr "Aktifkan Pencarian Shelly"
++msgid "Enable Radova Search"
++msgstr "Aktifkan Pencarian Radova"
+ 
+ msgid "Add a page that searches every source at once."
+ msgstr "Tambahkan halaman untuk mencari di semua sumber sekaligus."
+@@ -947,8 +947,8 @@ msgstr "Mutakhirkan"
+ msgid "Utilities"
+ msgstr "Utilitas"
+ 
+-msgid "Maintenance and repair tools for your Shelly installation."
+-msgstr "Alat pemeliharaan dan perbaikan instalasi Shelly."
++msgid "Maintenance and repair tools for your Radova Package Manager installation."
++msgstr "Alat pemeliharaan dan perbaikan instalasi Radova Package Manager."
+ 
+ msgid "Force Database Update"
+ msgstr "Paksa Pembaruan Basis Data"
+@@ -971,11 +971,11 @@ msgid "Fix Permissions"
+ msgstr "Perbaiki Izin"
+ 
+ msgid ""
+-"Restores correct user ownership of Shelly configuration and cache folders if "
++"Restores correct user ownership of Radova Package Manager configuration and cache folders if "
+ "they were accidentally created by root."
+ msgstr ""
+ "Memulihkan kepemilikan pengguna yang benar pada folder konfigurasi dan "
+-"tembolok Shelly jika tidak sengaja dibuat oleh root."
++"tembolok Radova Package Manager jika tidak sengaja dibuat oleh root."
+ 
+ msgid "Purify Packages"
+ msgstr "Bersihkan Paket Bermasalah"
+@@ -988,7 +988,7 @@ msgstr "Bersihkan Tembolok Paket"
+ 
+ msgid ""
+ "Keeps the selected number of repository package versions and clears the "
+-"entire Shelly cache, including AUR sources and build directories."
++"entire Radova Package Manager cache, including AUR sources and build directories."
+ msgstr ""
+ "Pertahankan sejumlah versi paket repositori yang dipilih dan bersihkan "
+ "seluruh tembolok Shelly, termasuk sumber AUR dan direktori build."
+@@ -997,20 +997,20 @@ msgid "Keep"
+ msgstr "Pertahankan"
+ 
+ msgid ""
+-"Number of repository package versions to keep; the Shelly cache is cleared "
++"Number of repository package versions to keep; the Radova Package Manager cache is cleared "
+ "completely"
+ msgstr ""
+-"Jumlah versi paket repositori yang dipertahankan; tembolok Shelly "
++"Jumlah versi paket repositori yang dipertahankan; tembolok Radova Package Manager "
+ "dibersihkan seluruhnya"
+ 
+-msgid "Welcome to Shelly v3"
+-msgstr "Selamat Datang di Shelly v3"
++msgid "Welcome to Radova Package Manager"
++msgstr "Selamat Datang di Radova Package Manager"
+ 
+ msgid ""
+-"Shelly is a modern package manager for Arch Linux. Configure your sources "
++"Radova Package Manager is a modern package manager for Arch Linux. Configure your sources "
+ "and preferences to get started."
+ msgstr ""
+-"Shelly adalah pengelola paket modern untuk Arch Linux. Atur sumber dan "
++"Radova Package Manager adalah pengelola paket modern untuk Arch Linux. Atur sumber dan "
+ "preferensi untuk memulai."
+ 
+ msgid "Select Your Sources"
+@@ -1027,10 +1027,10 @@ msgid "Look and Feel"
+ msgstr "Tampilan dan Perilaku"
+ 
+ msgid ""
+-"Customize how Shelly looks and behaves. All of these can be changed later in "
++"Customize how Radova Package Manager looks and behaves. All of these can be changed later in "
+ "preferences."
+ msgstr ""
+-"Sesuaikan tampilan dan perilaku Shelly. Semua ini dapat diubah nanti di "
++"Sesuaikan tampilan dan perilaku Radova Package Manager. Semua ini dapat diubah nanti di "
+ "pengaturan."
+ 
+ msgid "Navigation Style"
+@@ -1057,8 +1057,8 @@ msgstr "Jalankan di baki sistem saat diminimalkan"
+ msgid "Next"
+ msgstr "Berikutnya"
+ 
+-msgid "Start Shelly"
+-msgstr "Mulai Shelly"
++msgid "Start Radova Package Manager"
++msgstr "Mulai Radova Package Manager"
+ 
+ msgid "Enable Atoll?"
+ msgstr "Aktifkan Atoll?"
+@@ -2007,10 +2007,10 @@ msgid "Translate"
+ msgstr "Terjemahkan"
+ 
+ msgid ""
+-"Could not load Flatpak applications because Shelly ran out of memory. Close "
++"Could not load Flatpak applications because Radova Package Manager ran out of memory. Close "
+ "other applications and try again."
+ msgstr ""
+-"Tidak dapat memuat aplikasi Flatpak karena Shelly kehabisan memori. Tutup "
++"Tidak dapat memuat aplikasi Flatpak karena Radova Package Manager kehabisan memori. Tutup "
+ "aplikasi lain dan coba lagi."
+ 
+ msgid "Could not start loading Flatpak applications."
+diff --git a/Shelly.Ui.Gtk/src/dialog/ui/permissions.ui b/Shelly.Ui.Gtk/src/dialog/ui/permissions.ui
+index 9b1b6d0d..7c8da012 100644
+--- a/Shelly.Ui.Gtk/src/dialog/ui/permissions.ui
++++ b/Shelly.Ui.Gtk/src/dialog/ui/permissions.ui
+@@ -102,7 +102,7 @@
+                         </child>
+                         <child>
+                           <object class="GtkLabel" id="unavailable_detail_label">
+-                            <property name="label" translatable="yes">Shelly could not read the permissions for this app.</property>
++                            <property name="label" translatable="yes">Radova Package Manager could not read the permissions for this app.</property>
+                             <property name="wrap">true</property>
+                             <property name="justify">center</property>
+                             <property name="max-width-chars">40</property>
+diff --git a/Shelly.Ui.Gtk/src/dialog/ui/pkg_build.ui b/Shelly.Ui.Gtk/src/dialog/ui/pkg_build.ui
+index 0d721fda..81fa9a60 100644
+--- a/Shelly.Ui.Gtk/src/dialog/ui/pkg_build.ui
++++ b/Shelly.Ui.Gtk/src/dialog/ui/pkg_build.ui
+@@ -81,7 +81,7 @@
+                         <property name="margin-bottom">8</property>
+                         <child>
+                           <object class="GtkLabel" id="warnings_subtitle">
+-                            <property name="label" translatable="yes">These commands fetch and execute code outside of Shelly and libalpm's control. Review them before continuing.</property>
++                            <property name="label" translatable="yes">These commands fetch and execute code outside of Radova Package Manager and libalpm's control. Review them before continuing.</property>
+                             <property name="xalign">0</property>
+                             <property name="wrap">true</property>
+                             <style><class name="error"/></style>
+diff --git a/Shelly.Ui.Gtk/src/dialog/ui/polkit_warning.ui b/Shelly.Ui.Gtk/src/dialog/ui/polkit_warning.ui
+index eb230195..1889ae46 100644
+--- a/Shelly.Ui.Gtk/src/dialog/ui/polkit_warning.ui
++++ b/Shelly.Ui.Gtk/src/dialog/ui/polkit_warning.ui
+@@ -38,7 +38,7 @@
+                 <property name="justify">center</property>
+                 <property name="max-width-chars">40</property>
+                 <property name="use-markup">true</property>
+-                <property name="label" translatable="yes">Shelly's GUI needs &lt;b&gt;polkit&lt;/b&gt; installed and running to authorize privileged actions, but it wasn't found on the system bus.
++                <property name="label" translatable="yes">Radova Package Manager's GUI needs &lt;b&gt;polkit&lt;/b&gt; installed and running to authorize privileged actions, but it wasn't found on the system bus.
+ 
+ Install and enable it, then retry.
+ 
+diff --git a/Shelly.Ui.Gtk/src/dialog/ui/preview_pkgbuild.ui b/Shelly.Ui.Gtk/src/dialog/ui/preview_pkgbuild.ui
+index 48849adc..4ee5edfc 100644
+--- a/Shelly.Ui.Gtk/src/dialog/ui/preview_pkgbuild.ui
++++ b/Shelly.Ui.Gtk/src/dialog/ui/preview_pkgbuild.ui
+@@ -102,7 +102,7 @@
+                         <property name="margin-bottom">8</property>
+                         <child>
+                           <object class="GtkLabel" id="warnings_subtitle">
+-                            <property name="label" translatable="yes">These commands fetch and execute code outside of Shelly and libalpm's control. Review them before continuing.</property>
++                            <property name="label" translatable="yes">These commands fetch and execute code outside of Radova Package Manager and libalpm's control. Review them before continuing.</property>
+                             <property name="xalign">0</property>
+                             <property name="wrap">true</property>
+                             <style>
+diff --git a/Shelly.Ui.Gtk/src/pages/search_page.zig b/Shelly.Ui.Gtk/src/pages/search_page.zig
+index fd0b83ad..1f028b65 100644
+--- a/Shelly.Ui.Gtk/src/pages/search_page.zig
++++ b/Shelly.Ui.Gtk/src/pages/search_page.zig
+@@ -41,7 +41,7 @@ pub const ShellySearchPage = extern struct {
+     const Self = @This();
+     pub const Parent = gtk.Box;
+ 
+-    pub const title: [:0]const u8 = "Shelly Search";
++    pub const title: [:0]const u8 = "Radova Search";
+     pub const icon_name: [:0]const u8 = "system-search-symbolic";
+     const resource_path = "/com/shellyorg/shelly/ui/search_page.ui";
+ 
+diff --git a/Shelly.Ui.Gtk/src/pages/settings_page.zig b/Shelly.Ui.Gtk/src/pages/settings_page.zig
+index d5a844b9..03ce0201 100644
+--- a/Shelly.Ui.Gtk/src/pages/settings_page.zig
++++ b/Shelly.Ui.Gtk/src/pages/settings_page.zig
+@@ -868,7 +868,7 @@ pub const ShellySettingsPage = extern struct {
+         }
+ 
+         const owned = entries.toOwnedSlice(c) catch return;
+-        const dlg = VersionHistoryDialog.new(translations._("Changelog"), translations._("Shelly"), owned, &onCloseChangelog, self);
++        const dlg = VersionHistoryDialog.new(translations._("Changelog"), translations._("Radova Package Manager"), owned, &onCloseChangelog, self);
+ 
+         if (support.getWindow(ShellyWindow, self)) |win| {
+             win.showLockout(dlg.as(gtk.Widget));
+@@ -1337,7 +1337,7 @@ const default_page_entries = [_]DefaultPageEntry{
+     .{ .label = "AUR", .value = .aur },
+     .{ .label = "Flatpak", .value = .flatpak },
+     .{ .label = "AppImage", .value = .app_image },
+-    .{ .label = "Shelly Search", .value = .shelly_search },
++    .{ .label = "Radova Search", .value = .shelly_search },
+     .{ .label = "Update", .value = .update },
+     .{ .label = "Firmware", .value = .firmware },
+ };
+@@ -1358,7 +1358,7 @@ const ThemeModeEntry = struct {
+ };
+ 
+ const theme_mode_entries = [_]ThemeModeEntry{
+-    .{ .label = "Shelly", .value = .shelly },
++    .{ .label = "Radova Package Manager", .value = .shelly },
+     .{ .label = "System colors", .value = .system },
+ };
+ 
+@@ -1446,9 +1446,9 @@ fn populateDropdowns(p: *ShellySettingsPage.Private) void {
+     const theme_mode_strings = gtk.StringList.new(null);
+     inline for (theme_mode_entries, 0..) |_, index| {
+         const label = switch (index) {
+-            0 => translations._("Shelly"),
++            0 => translations._("Radova Package Manager"),
+             1 => translations._("System colors"),
+-            else => translations._("Shelly"),
++            else => translations._("Radova Package Manager"),
+         };
+         gtk.StringList.append(theme_mode_strings, label);
+     }
+diff --git a/Shelly.Ui.Gtk/src/services/theme.zig b/Shelly.Ui.Gtk/src/services/theme.zig
+index d617369a..441cb280 100644
+--- a/Shelly.Ui.Gtk/src/services/theme.zig
++++ b/Shelly.Ui.Gtk/src/services/theme.zig
+@@ -774,7 +774,7 @@ fn ensureHeaderBar() *gtk.HeaderBar {
+     gtk.Widget.setSizeRequest(dot.as(gtk.Widget), 15, 15);
+     gtk.Widget.setValign(dot.as(gtk.Widget), .center);
+     gtk.Box.append(brand, dot.as(gtk.Widget));
+-    const label = gtk.Label.new(translations._("Shelly"));
++    const label = gtk.Label.new(translations._("Radova Package Manager"));
+     gtk.Widget.addCssClass(label.as(gtk.Widget), "shelly-brand-label");
+     gtk.Box.append(brand, label.as(gtk.Widget));
+ 
+diff --git a/Shelly.Ui.Gtk/src/shelly_window.zig b/Shelly.Ui.Gtk/src/shelly_window.zig
+index 3a72c3f2..22e592a1 100644
+--- a/Shelly.Ui.Gtk/src/shelly_window.zig
++++ b/Shelly.Ui.Gtk/src/shelly_window.zig
+@@ -206,7 +206,7 @@ pub const ShellyWindow = extern struct {
+         const cfg = svc.get() catch return;
+         if (!cfg.NewInstall) return;
+         const wp = WelcomePage.new();
+-        self.showLockoutNamed(wp.as(gtk.Widget), translations._("Welcome to Shelly v3"));
++        self.showLockoutNamed(wp.as(gtk.Widget), translations._("Welcome to Radova Package Manager"));
+     }
+ 
+     fn checkPolkitLockout(self: *ShellyWindow) void {
+diff --git a/Shelly.Ui.Gtk/src/themes/shelly-light.css b/Shelly.Ui.Gtk/src/themes/shelly-light.css
+index a7aafed5..23d63145 100644
+--- a/Shelly.Ui.Gtk/src/themes/shelly-light.css
++++ b/Shelly.Ui.Gtk/src/themes/shelly-light.css
+@@ -1,7 +1,5 @@
+-/* Shelly built-in theme — light variant.
+- * Pearl look & feel: tokens from Pearl's Material palette
+- * (pearl/src/theme/material/palette.json), geometry from
+- * pearl/resources/settings-layout.css.
++/* Radova Package Manager built-in theme — light variant.
++ * Derived from Shelly-ALPM (GPL-3.0).
+  *
+  * Rules live in shelly-components.css.
+  */
+@@ -9,44 +7,44 @@
+ @import url("resource:///com/shellyorg/shelly/themes/shelly-components.css");
+ 
+ /* Surfaces */
+-@define-color shelly_bg #f1ebf5;
+-@define-color shelly_root_bg #f4eff8;
+-@define-color shelly_header_bg #fbf9ff;
+-@define-color shelly_sidebar_bg #f8f4fb;
++@define-color shelly_bg #f7f6ff;
++@define-color shelly_root_bg #f7f6ff;
++@define-color shelly_header_bg #ffffff;
++@define-color shelly_sidebar_bg #f7f6ff;
+ @define-color shelly_view_bg #ffffff;
+-@define-color shelly_card_bg #f9f5fc;
++@define-color shelly_card_bg #f7f6ff;
+ @define-color shelly_card_hover_bg #ffffff;
+-@define-color shelly_control_bg #fdfbff;
+-@define-color shelly_control_hover_bg #ffffff;
+-@define-color shelly_track_bg #ece6f0;
+-@define-color shelly_track_hover_bg #e0d8e8;
+-@define-color shelly_knob_bg #fdfbff;
+-@define-color shelly_insensitive_bg #ece6f0;
++@define-color shelly_control_bg #ffffff;
++@define-color shelly_control_hover_bg #f7f6ff;
++@define-color shelly_track_bg #e8e6f5;
++@define-color shelly_track_hover_bg #dcd8ee;
++@define-color shelly_knob_bg #ffffff;
++@define-color shelly_insensitive_bg #efedf8;
+ 
+ /* Text */
+-@define-color shelly_fg #1d1b20;
+-@define-color shelly_secondary_fg #5f5b66;
+-@define-color shelly_column_header_fg #625b71;
+-@define-color shelly_muted_fg #6e6975;
++@define-color shelly_fg #0e0347;
++@define-color shelly_secondary_fg #0b2e8d;
++@define-color shelly_column_header_fg #0b2e8d;
++@define-color shelly_muted_fg #4a4775;
+ 
+ /* Lines */
+-@define-color shelly_border #d5cfe0;
+-@define-color shelly_borders #cac4cf;
+-@define-color shelly_divider #d5cfe0;
+-@define-color shelly_divider_strong #cac4cf;
++@define-color shelly_border #dcd8ee;
++@define-color shelly_borders #cfc9e8;
++@define-color shelly_divider #dcd8ee;
++@define-color shelly_divider_strong #cfc9e8;
+ 
+ /* Accent and selection */
+-@define-color shelly_accent #6750a4;
++@define-color shelly_accent #a10000;
+ @define-color shelly_accent_fg #ffffff;
+-@define-color shelly_accent_hover #7a63b8;
+-@define-color shelly_accent_active #594391;
+-@define-color shelly_selected_bg #eaddff;
+-@define-color shelly_selected_fg #21005d;
++@define-color shelly_accent_hover #bb080b;
++@define-color shelly_accent_active #820000;
++@define-color shelly_selected_bg alpha(#a10000, 0.12);
++@define-color shelly_selected_fg #a10000;
+ 
+ /* Status */
+-@define-color shelly_error #b3261e;
+-@define-color shelly_warning #7d5700;
+-@define-color shelly_success #256b45;
++@define-color shelly_error #db000f;
++@define-color shelly_warning #bb080b;
++@define-color shelly_success #0b2e8d;
+ 
+ /* Derived roles */
+ @define-color shelly_hairline alpha(@shelly_fg, 0.08);
+@@ -66,3 +64,4 @@
+ @define-color shelly_destructive_bg alpha(@shelly_error, 0.12);
+ @define-color shelly_success_tint_bg alpha(@shelly_success, 0.12);
+ @define-color shelly_accent_tint_bg alpha(@shelly_accent, 0.10);
++
+diff --git a/Shelly.Ui.Gtk/src/ui/main_window.ui b/Shelly.Ui.Gtk/src/ui/main_window.ui
+index b8d6e5a7..d8affa6a 100644
+--- a/Shelly.Ui.Gtk/src/ui/main_window.ui
++++ b/Shelly.Ui.Gtk/src/ui/main_window.ui
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="UTF-8" ?>
+ <interface domain="shelly-ui">
+  <template class="ShellyWindow" parent="GtkApplicationWindow">
+-  <property name="title" translatable="yes">Shelly</property>
++  <property name="title" translatable="yes">Radova Package Manager</property>
+   <property name="default-width">700</property>
+   <property name="default-height">450</property>
+   <child>
+diff --git a/Shelly.Ui.Gtk/src/ui/search_page.ui b/Shelly.Ui.Gtk/src/ui/search_page.ui
+index 42987571..6176c7c1 100644
+--- a/Shelly.Ui.Gtk/src/ui/search_page.ui
++++ b/Shelly.Ui.Gtk/src/ui/search_page.ui
+@@ -6,7 +6,7 @@
+     <property name="focus-on-click">false</property>
+     <property name="accessible-role">group</property>
+     <accessibility>
+-      <property name="label" translatable="yes">Shelly Search</property>
++      <property name="label" translatable="yes">Radova Search</property>
+     </accessibility>
+     <property name="orientation">vertical</property>
+     <property name="hexpand">true</property>
+diff --git a/Shelly.Ui.Gtk/src/ui/settings_page.ui b/Shelly.Ui.Gtk/src/ui/settings_page.ui
+index d9c2d1ef..d37adbb9 100644
+--- a/Shelly.Ui.Gtk/src/ui/settings_page.ui
++++ b/Shelly.Ui.Gtk/src/ui/settings_page.ui
+@@ -98,7 +98,7 @@
+                                             </child>
+                                             <child>
+                                               <object class="GtkLabel">
+-                                                <property name="label" translatable="yes">Language for Shelly's menus and messages.</property>
++                                                <property name="label" translatable="yes">Language for Radova Package Manager's menus and messages.</property>
+                                                 <property name="halign">start</property>
+                                                 <property name="xalign">0</property>
+                                                 <property name="wrap">true</property>
+@@ -115,7 +115,7 @@
+                                             <property name="valign">center</property>
+                                             <accessibility>
+                                               <property name="label" translatable="yes">Language</property>
+-                                              <property name="description" translatable="yes">Language for Shelly's menus and messages.</property>
++                                              <property name="description" translatable="yes">Language for Radova Package Manager's menus and messages.</property>
+                                             </accessibility>
+                                           </object>
+                                         </child>
+@@ -148,7 +148,7 @@
+                                 </child>
+                                 <child>
+                                   <object class="GtkLabel">
+-                                    <property name="label" translatable="yes">Choose which kinds of software Shelly shows. You can change this at any time.</property>
++                                    <property name="label" translatable="yes">Choose which kinds of software Radova Package Manager shows. You can change this at any time.</property>
+                                     <property name="halign">start</property>
+                                     <property name="xalign">0</property>
+                                     <property name="wrap">true</property>
+@@ -517,7 +517,7 @@
+                                 </child>
+                                 <child>
+                                   <object class="GtkLabel">
+-                                    <property name="label" translatable="yes">Shelly can check for updates in the background and let you know from the system tray.</property>
++                                    <property name="label" translatable="yes">Radova Package Manager can check for updates in the background and let you know from the system tray.</property>
+                                     <property name="halign">start</property>
+                                     <property name="xalign">0</property>
+                                     <property name="wrap">true</property>
+@@ -761,7 +761,7 @@
+                                             </child>
+                                             <child>
+                                               <object class="GtkLabel">
+-                                                <property name="label" translatable="yes">Days and time when Shelly checks for updates.</property>
++                                                <property name="label" translatable="yes">Days and time when Radova Package Manager checks for updates.</property>
+                                                 <property name="halign">start</property>
+                                                 <property name="xalign">0</property>
+                                                 <property name="wrap">true</property>
+@@ -941,7 +941,7 @@
+                                             </child>
+                                             <child>
+                                               <object class="GtkLabel">
+-                                                <property name="label" translatable="yes">Run updates started from the tray in the Shelly window instead of a terminal.</property>
++                                                <property name="label" translatable="yes">Run updates started from the tray in the Radova Package Manager window instead of a terminal.</property>
+                                                 <property name="halign">start</property>
+                                                 <property name="xalign">0</property>
+                                                 <property name="wrap">true</property>
+@@ -958,7 +958,7 @@
+                                             <property name="valign">center</property>
+                                             <accessibility>
+                                               <property name="label" translatable="yes">Tray update with UI</property>
+-                                              <property name="description" translatable="yes">Run updates started from the tray in the Shelly window instead of a terminal.</property>
++                                              <property name="description" translatable="yes">Run updates started from the tray in the Radova Package Manager window instead of a terminal.</property>
+                                             </accessibility>
+                                           </object>
+                                         </child>
+@@ -1085,7 +1085,7 @@
+                                             </child>
+                                             <child>
+                                               <object class="GtkLabel">
+-                                                <property name="label" translatable="yes">If enabled, Shelly will use a symbolic SVG icon instead of the default image one.</property>
++                                                <property name="label" translatable="yes">If enabled, Radova Package Manager will use a symbolic SVG icon instead of the default image one.</property>
+                                                 <property name="halign">start</property>
+                                                 <property name="xalign">0</property>
+                                                 <property name="wrap">true</property>
+@@ -1102,7 +1102,7 @@
+                                             <property name="valign">center</property>
+                                             <accessibility>
+                                               <property name="label" translatable="yes">Use Symbolic Tray Icon</property>
+-                                              <property name="description" translatable="yes">If enabled, Shelly will use a symbolic SVG icon instead of the default image one.</property>
++                                              <property name="description" translatable="yes">If enabled, Radova Package Manager will use a symbolic SVG icon instead of the default image one.</property>
+                                             </accessibility>
+                                           </object>
+                                         </child>
+@@ -1308,7 +1308,7 @@
+                                             </child>
+                                             <child>
+                                               <object class="GtkLabel">
+-                                                <property name="label" translatable="yes">Use Shelly's colors or your desktop's colors.</property>
++                                                <property name="label" translatable="yes">Use Radova Package Manager's colors or your desktop's colors.</property>
+                                                 <property name="halign">start</property>
+                                                 <property name="xalign">0</property>
+                                                 <property name="wrap">true</property>
+@@ -1325,7 +1325,7 @@
+                                             <property name="valign">center</property>
+                                             <accessibility>
+                                               <property name="label" translatable="yes">Theme</property>
+-                                              <property name="description" translatable="yes">Use Shelly's colors or your desktop's colors.</property>
++                                              <property name="description" translatable="yes">Use Radova Package Manager's colors or your desktop's colors.</property>
+                                             </accessibility>
+                                           </object>
+                                         </child>
+@@ -1406,7 +1406,7 @@
+                                             </child>
+                                             <child>
+                                               <object class="GtkLabel">
+-                                                <property name="label" translatable="yes">If enabled, Shelly will use appstream icons in the package list and details pages.</property>
++                                                <property name="label" translatable="yes">If enabled, Radova Package Manager will use appstream icons in the package list and details pages.</property>
+                                                 <property name="halign">start</property>
+                                                 <property name="xalign">0</property>
+                                                 <property name="wrap">true</property>
+@@ -1423,7 +1423,7 @@
+                                             <property name="valign">center</property>
+                                             <accessibility>
+                                               <property name="label" translatable="yes">Icons Enabled</property>
+-                                              <property name="description" translatable="yes">If enabled, Shelly will use appstream icons in the package list and details pages.</property>
++                                              <property name="description" translatable="yes">If enabled, Radova Package Manager will use appstream icons in the package list and details pages.</property>
+                                             </accessibility>
+                                           </object>
+                                         </child>
+@@ -1486,7 +1486,7 @@
+                                             </child>
+                                             <child>
+                                               <object class="GtkLabel">
+-                                                <property name="label" translatable="yes">The page Shelly opens on.</property>
++                                                <property name="label" translatable="yes">The page Radova Package Manager opens on.</property>
+                                                 <property name="halign">start</property>
+                                                 <property name="xalign">0</property>
+                                                 <property name="wrap">true</property>
+@@ -1503,7 +1503,7 @@
+                                             <property name="valign">center</property>
+                                             <accessibility>
+                                               <property name="label" translatable="yes">Default page</property>
+-                                              <property name="description" translatable="yes">The page Shelly opens on.</property>
++                                              <property name="description" translatable="yes">The page Radova Package Manager opens on.</property>
+                                             </accessibility>
+                                           </object>
+                                         </child>
+@@ -1584,7 +1584,7 @@
+                                             </child>
+                                             <child>
+                                               <object class="GtkLabel">
+-                                                <property name="label" translatable="yes">If enabled, the desktop draws the window title bar and its buttons instead of Shelly.</property>
++                                                <property name="label" translatable="yes">If enabled, the desktop draws the window title bar and its buttons instead of Radova Package Manager.</property>
+                                                 <property name="halign">start</property>
+                                                 <property name="xalign">0</property>
+                                                 <property name="wrap">true</property>
+@@ -1595,7 +1595,7 @@
+                                             </child>
+                                             <child>
+                                               <object class="GtkLabel">
+-                                                <property name="label" translatable="yes">Applies after restarting Shelly.</property>
++                                                <property name="label" translatable="yes">Applies after restarting Radova Package Manager.</property>
+                                                 <property name="halign">start</property>
+                                                 <property name="xalign">0</property>
+                                                 <property name="wrap">true</property>
+@@ -1612,7 +1612,7 @@
+                                             <property name="valign">center</property>
+                                             <accessibility>
+                                               <property name="label" translatable="yes">Use System Title Bar</property>
+-                                              <property name="description" translatable="yes">If enabled, the desktop draws the window title bar and its buttons instead of Shelly.</property>
++                                              <property name="description" translatable="yes">If enabled, the desktop draws the window title bar and its buttons instead of Radova Package Manager.</property>
+                                             </accessibility>
+                                           </object>
+                                         </child>
+@@ -1644,7 +1644,7 @@
+                                             </child>
+                                             <child>
+                                               <object class="GtkLabel">
+-                                                <property name="label" translatable="yes">If enabled, Shelly rounds the corners of the windows it draws. A desktop that draws the title bar sets its own corners.</property>
++                                                <property name="label" translatable="yes">If enabled, Radova Package Manager rounds the corners of the windows it draws. A desktop that draws the title bar sets its own corners.</property>
+                                                 <property name="halign">start</property>
+                                                 <property name="xalign">0</property>
+                                                 <property name="wrap">true</property>
+@@ -1661,7 +1661,7 @@
+                                             <property name="valign">center</property>
+                                             <accessibility>
+                                               <property name="label" translatable="yes">Rounded Window Corners</property>
+-                                              <property name="description" translatable="yes">If enabled, Shelly rounds the corners of the windows it draws. A desktop that draws the title bar sets its own corners.</property>
++                                              <property name="description" translatable="yes">If enabled, Radova Package Manager rounds the corners of the windows it draws. A desktop that draws the title bar sets its own corners.</property>
+                                             </accessibility>
+                                           </object>
+                                         </child>
+@@ -1869,7 +1869,7 @@
+                                             <property name="valign">center</property>
+                                             <child>
+                                               <object class="GtkLabel">
+-                                                <property name="label" translatable="yes">Enable Shelly Search</property>
++                                                <property name="label" translatable="yes">Enable Radova Search</property>
+                                                 <property name="halign">start</property>
+                                                 <property name="xalign">0</property>
+                                                 <property name="wrap">true</property>
+@@ -1896,7 +1896,7 @@
+                                             <property name="halign">end</property>
+                                             <property name="valign">center</property>
+                                             <accessibility>
+-                                              <property name="label" translatable="yes">Enable Shelly Search</property>
++                                              <property name="label" translatable="yes">Enable Radova Search</property>
+                                               <property name="description" translatable="yes">Add a page that searches every source at once.</property>
+                                             </accessibility>
+                                           </object>
+diff --git a/Shelly.Ui.Gtk/src/ui/utilities_page.ui b/Shelly.Ui.Gtk/src/ui/utilities_page.ui
+index 0421b1b4..b4584234 100644
+--- a/Shelly.Ui.Gtk/src/ui/utilities_page.ui
++++ b/Shelly.Ui.Gtk/src/ui/utilities_page.ui
+@@ -52,7 +52,7 @@
+                         </child>
+                         <child>
+                           <object class="GtkLabel">
+-                            <property name="label" translatable="yes">Maintenance and repair tools for your Shelly installation.</property>
++                            <property name="label" translatable="yes">Maintenance and repair tools for your Radova Package Manager installation.</property>
+                             <property name="wrap">true</property>
+                             <style>
+                               <class name="dim-label"/>
+@@ -175,7 +175,7 @@
+                             </child>
+                             <child>
+                               <object class="GtkLabel">
+-                                <property name="label" translatable="yes">Restores correct user ownership of Shelly configuration and cache folders if they were accidentally created by root.</property>
++                                <property name="label" translatable="yes">Restores correct user ownership of Radova Package Manager configuration and cache folders if they were accidentally created by root.</property>
+                                 <property name="halign">start</property>
+                                 <property name="wrap">true</property>
+                                 <style>
+@@ -266,7 +266,7 @@
+                             </child>
+                             <child>
+                               <object class="GtkLabel">
+-                                <property name="label" translatable="yes">Keeps the selected number of repository package versions and clears the entire Shelly cache, including AUR sources and build directories.</property>
++                                <property name="label" translatable="yes">Keeps the selected number of repository package versions and clears the entire Radova Package Manager cache, including AUR sources and build directories.</property>
+                                 <property name="halign">start</property>
+                                 <property name="wrap">true</property>
+                                 <style>
+@@ -294,7 +294,7 @@
+                             <child>
+                               <object class="GtkSpinButton" id="cache_keep_spin">
+                                 <property name="valign">center</property>
+-                                <property name="tooltip-text" translatable="yes">Number of repository package versions to keep; the Shelly cache is cleared completely</property>
++                                <property name="tooltip-text" translatable="yes">Number of repository package versions to keep; the Radova Package Manager cache is cleared completely</property>
+                                 <property name="digits">0</property>
+                                 <property name="numeric">true</property>
+                                 <property name="wrap">true</property>
+diff --git a/Shelly.Ui.Gtk/src/ui/welcome.ui b/Shelly.Ui.Gtk/src/ui/welcome.ui
+index b61cf11f..3f028ef4 100644
+--- a/Shelly.Ui.Gtk/src/ui/welcome.ui
++++ b/Shelly.Ui.Gtk/src/ui/welcome.ui
+@@ -26,7 +26,7 @@
+             <property name="focusable">true</property>
+             <property name="focus-on-click">false</property>
+             <accessibility>
+-              <property name="label" translatable="yes">Welcome to Shelly v3</property>
++              <property name="label" translatable="yes">Welcome to Radova Package Manager</property>
+             </accessibility>
+             <property name="orientation">vertical</property>
+             <property name="hexpand">true</property>
+@@ -47,14 +47,14 @@
+                 <child>
+                   <object class="GtkImage" id="welcome_image">
+                     <property name="accessible-role">presentation</property>
+-                    <property name="icon-name">shelly</property>
++                    <property name="icon-name">radova</property>
+                     <property name="pixel-size">48</property>
+                     <property name="valign">center</property>
+                   </object>
+                 </child>
+                 <child>
+                   <object class="GtkLabel" id="welcome_title">
+-                    <property name="label" translatable="yes">Welcome to Shelly v3</property>
++                    <property name="label" translatable="yes">Welcome to Radova Package Manager</property>
+                     <property name="halign">start</property>
+                     <property name="valign">center</property>
+                     <property name="css-classes">title-1</property>
+@@ -71,7 +71,7 @@
+ 
+             <child>
+               <object class="GtkLabel" id="welcome_blurb">
+-                <property name="label" translatable="yes">Shelly is a modern package manager for Arch Linux. Configure your sources and preferences to get started.</property>
++                <property name="label" translatable="yes">Radova Package Manager is a modern package manager for Radova Linux. Configure your sources and preferences to get started.</property>
+                 <property name="halign">center</property>
+                 <property name="css-classes">body</property>
+                 <property name="wrap">true</property>
+@@ -320,7 +320,7 @@
+                             </child>
+                             <child>
+                               <object class="GtkLabel">
+-                                <property name="label" translatable="yes">Curated picks from Shelly</property>
++                                <property name="label" translatable="yes">Curated picks from Radova</property>
+                                 <property name="css-classes">dim-label</property>
+                                 <property name="halign">start</property>
+                               </object>
+@@ -368,7 +368,7 @@
+ 
+             <child>
+               <object class="GtkLabel">
+-                <property name="label" translatable="yes">Customize how Shelly looks and behaves. All of these can be changed later in preferences.</property>
++                <property name="label" translatable="yes">Customize how Radova Package Manager looks and behaves. All of these can be changed later in preferences.</property>
+                 <property name="halign">center</property>
+                 <property name="justify">center</property>
+                 <property name="css-classes">body</property>
+@@ -567,7 +567,7 @@
+         <child>
+           <object class="GtkButton" id="btn_finish">
+             <property name="visible">false</property>
+-            <property name="label" translatable="yes">Start Shelly</property>
++            <property name="label" translatable="yes">Start Radova Package Manager</property>
+             <property name="css-classes">suggested-action</property>
+             <signal name="clicked" handler="on_finish" swapped="true"/>
+           </object>
+diff --git a/assets/shelly-shell-symbolic.svg b/assets/shelly-shell-symbolic.svg
+deleted file mode 100644
+index b8ec54ea..00000000
+--- a/assets/shelly-shell-symbolic.svg
++++ /dev/null
+@@ -1 +0,0 @@
+-<?xml version="1.0" encoding="UTF-8" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg width="100%" height="100%" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:1.5;"><g id="shelly---white" serif:id="shelly - white"><g id="bottom"><path d="M509.092,814.396c0,0 149.229,59.313 206.782,48.777c46.264,-8.469 77.13,-52.938 68.885,-99.242c-8.245,-46.304 -52.5,-77.021 -98.764,-68.551c-57.553,10.536 -176.903,119.017 -176.903,119.017Z" style="fill:#fff;stroke:#000;stroke-width:41.67px;"/><path d="M515.025,814.396c0,0 -149.229,59.313 -206.782,48.777c-46.264,-8.469 -77.13,-52.938 -68.885,-99.242c8.245,-46.304 52.5,-77.021 98.764,-68.551c57.553,10.536 176.903,119.017 176.903,119.017Z" style="fill:#fff;stroke:#000;stroke-width:41.67px;"/></g><g id="right"><path d="M502.943,809.909c0,0 305.185,-134.336 402.081,-230.414c46.995,-46.598 49.708,-124.689 6.054,-174.277c-43.654,-49.588 -117.249,-52.014 -164.244,-5.416c-96.896,96.078 -243.891,410.106 -243.891,410.106Z" style="fill:#fff;stroke:#000;stroke-width:41.67px;"/><path d="M517.275,817.75c0,0 257.957,-284.222 323.796,-428.943c26.822,-58.958 1.848,-130.78 -55.734,-160.286c-57.583,-29.506 -126.109,-5.595 -152.931,53.363c-65.839,144.722 -115.13,535.867 -115.13,535.867Z" style="fill:#fff;stroke:#000;stroke-width:41.67px;"/></g><g id="left"><path d="M522.295,808.928c0,0 -305.677,-132.965 -402.934,-228.604c-47.199,-46.414 -50.235,-124.511 -6.776,-174.29c43.46,-49.779 117.064,-52.51 164.263,-6.096c97.257,95.639 245.446,408.99 245.446,408.99Z" style="fill:#fff;stroke:#000;stroke-width:41.67px;"/><path d="M507.994,816.832c0,0 -259.05,-283.057 -325.446,-427.475c-27.063,-58.863 -2.378,-130.814 55.089,-160.573c57.467,-29.759 126.095,-6.13 153.158,52.734c66.397,144.418 117.2,535.314 117.2,535.314Z" style="fill:#fff;stroke:#000;stroke-width:41.67px;"/></g><path id="center" d="M512.058,817.58c0,0 115.857,-423.095 115.857,-604.421c0,-63.943 -51.914,-115.857 -115.857,-115.857c-63.943,0 -115.857,51.914 -115.857,115.857c0,181.326 115.857,604.421 115.857,604.421Z" style="fill:#fff;stroke:#000;stroke-width:41.67px;"/></g></svg>
+\ No newline at end of file
+diff --git a/assets/shelly-updates-symbolic.svg b/assets/shelly-updates-symbolic.svg
+deleted file mode 100644
+index c4772796..00000000
+--- a/assets/shelly-updates-symbolic.svg
++++ /dev/null
+@@ -1 +0,0 @@
+-<?xml version="1.0" encoding="UTF-8" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg width="100%" height="100%" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:1.5;"><g id="shelly---white-bite" serif:id="shelly - white bite"><g id="bottom"><path d="M510.222,816.265c-25.994,9.992 -150.567,56.32 -201.98,46.908c-46.264,-8.469 -77.13,-52.938 -68.885,-99.242c8.245,-46.304 52.5,-77.021 98.764,-68.551c46.263,8.469 132.458,80.227 164.493,108.052c2.411,4.357 4.949,8.637 7.607,12.833Z" style="fill:#fff;stroke:#000;stroke-width:41.67px;"/></g><g id="right"><path d="M932.742,537.62c-45.984,-64.476 -121.773,-106.606 -207.409,-106.606c-2.032,0 -4.058,0.024 -6.079,0.071c9.51,-11.968 18.753,-22.529 27.58,-31.282c46.995,-46.598 120.59,-44.172 164.244,5.416c32.255,36.64 39.196,88.841 21.664,132.401Zm-428.287,269.081c0.387,0.675 0.776,1.348 1.169,2.018c-1.759,0.783 -2.682,1.189 -2.682,1.189c0,0 0.518,-1.106 1.512,-3.208Z" style="fill:url(#_Linear1);stroke:#000;stroke-width:41.67px;"/><path d="M810.29,445.477c-26.567,-9.364 -55.166,-14.463 -84.957,-14.463c-56.552,0 -108.809,18.372 -151.024,49.42c16.837,-77.665 36.583,-151.263 58.096,-198.551c26.822,-58.958 95.348,-82.869 152.931,-53.363c57.583,29.506 82.557,101.328 55.734,160.286c-7.808,17.164 -18.319,36.289 -30.781,56.671Z" style="fill:#fff;stroke:#000;stroke-width:41.67px;"/></g><g id="left"><path d="M500.287,799.126c-71.83,-32.424 -299.473,-138.704 -380.926,-218.803c-47.199,-46.414 -50.235,-124.511 -6.776,-174.29c43.46,-49.779 117.064,-52.51 164.263,-6.096c61.843,60.814 144.279,209.655 196.114,309.987c3.472,31.892 12.963,62.006 27.324,89.201Z" style="fill:#fff;stroke:#000;stroke-width:41.67px;"/><path d="M507.288,811.518c0.467,3.474 0.706,5.314 0.706,5.314c0,0 -259.05,-283.057 -325.446,-427.475c-27.063,-58.863 -2.378,-130.814 55.089,-160.573c57.467,-29.759 126.095,-6.13 153.158,52.734c35.299,76.778 66.191,223.22 87.384,343.554c-4.376,18.499 -6.691,37.781 -6.691,57.594c0,47.077 13.068,91.152 35.8,128.851Z" style="fill:#fff;stroke:#000;stroke-width:41.67px;"/></g><path id="center" d="M594.681,466.908c-68.069,40.624 -115.386,112.007 -122.314,194.682c-33.541,-139.513 -76.166,-338.446 -76.166,-448.431c0,-63.943 51.914,-115.857 115.857,-115.857c63.943,0 115.857,51.914 115.857,115.857c0,64.141 -14.497,158.533 -33.234,253.749Z" style="fill:#fff;stroke:#000;stroke-width:41.67px;"/></g><g id="status-overlays" serif:id="status overlays"><ellipse cx="725.333" cy="682.667" rx="219.037" ry="217.212" style="fill:#fff;"/><path d="M725.333,440.455c134.745,0 244.037,108.59 244.037,242.212c0,133.623 -109.292,242.212 -244.037,242.212c-134.745,0 -244.037,-108.59 -244.037,-242.212c0,-133.623 109.292,-242.212 244.037,-242.212Zm0,25c-120.89,0 -219.037,97.329 -219.037,217.212c0,119.883 98.147,217.212 219.037,217.212c120.89,0 219.037,-97.329 219.037,-217.212c0,-119.883 -98.147,-217.212 -219.037,-217.212Z"/><g id="Black-status-icons" serif:id="Black status icons"><path id="download-available" serif:id="download available" d="M703.026,540.292l44.673,0l0,200.6l91.413,-91.413l30.906,30.906l-144.656,144.656l-144.656,-144.656l30.906,-30.906l91.413,91.413l-0,-200.6Z"/><path d="M703.026,521.988l44.673,0c10.109,-0 18.304,8.195 18.304,18.304l-0,156.41l60.166,-60.166c7.148,-7.148 18.738,-7.148 25.886,0l30.906,30.906c7.148,7.148 7.148,18.738 -0,25.886l-144.656,144.656c-7.148,7.148 -18.738,7.148 -25.886,-0l-144.656,-144.656c-7.148,-7.148 -7.148,-18.738 -0,-25.886l30.906,-30.906c7.148,-7.148 18.738,-7.148 25.886,-0l60.166,60.166l-0,-156.41c-0,-10.109 8.195,-18.304 18.304,-18.304Zm0,18.304l0,200.6l-91.413,-91.413l-30.906,30.906l144.656,144.656l144.656,-144.656l-30.906,-30.906l-91.413,91.413l-0,-200.6l-44.673,0Z"/></g></g><defs><linearGradient id="_Linear1" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(365.049428,-370.49673,370.49673,365.049428,507.993726,808.928268)"><stop offset="0" style="stop-color:#5742de;stop-opacity:1"/><stop offset="1" style="stop-color:#ebebeb;stop-opacity:1"/></linearGradient></defs></svg>
+\ No newline at end of file
+diff --git a/assets/shellylogo-tray.png b/assets/shellylogo-tray.png
+deleted file mode 100644
+index a5d0b413c83700e8ef9330ecbaff07596cff8e83..0000000000000000000000000000000000000000
+GIT binary patch
+literal 0
+HcmV?d00001
+
+literal 20195
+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
+
+diff --git a/assets/shellylogo-update.png b/assets/shellylogo-update.png
+deleted file mode 100644
+index 8b3fe41206cd49a0ea66d6380c1b0892bb2e4f17..0000000000000000000000000000000000000000
+GIT binary patch
+literal 0
+HcmV?d00001
+
+literal 20155
+zcmb?jQ*$H?*PPh4liiJNV`JO4ZDWIt?TM|8ZJQf!II)e1-+C^-fAF2EzU_-s)zufL
+z`$Q=#N}(VUA_4#a6d7r8RR912@E_n|0RVu$YlS5M06=h-)^P&>P>25mL>fIR5dc6A
+zkP-i>?wxa)3+Iiku{!pZq9DqL5SAw^RZ``yjE=2bg~$b6vIc;Gt_h~e57&}V&xVv$
+zt3;H=KrfNI78Fc<2*Xac&${LX%H*&2uy+Bs6po&GsN^lJth|nL{H{960d)U=;~Ca;
+z46Ig%4+M}x&m)Rp0SW<-5bAKd6arAsfK8Z0XmZ?s55O@*4j{2`n;Hk_I0U*AD_994
+z2eJUFpMLWJFbe<^i)eZDE33HZ{{l?IqC15212^^n{tVg}baZs6{Q&??sPVSK-Hfef
+zKp;jL4jmnxX8~z24sJF$-SJ_&8v0yJLZTGX8G=Q{`QI&SqXk4JgFY}iIy$Z(>4^*u
+z-MjKK_>4?hr2!=YQraCr!QEC0IH?wbrlVUi>)!R=&o%$P(+~X!p{&x7g9gAS7O6<H
+zcUyw%Z&3LTK?2kn{MV~-b9X1YSf+qMOdQ+aFXHX%OZdFg<%LE|OB)#zGt^?YnwXo5
+zLN5v-bFFh9Mz<oS0f?Xa0oc)Yg~Y?dbH7-__;`I3OCS}T@Ah%C<{(U|W5q{q_kE;$
+zy532++-Tb$Px?L@fXhbGFCeE>WE!9jvzv(wU5^lKW0TguvqSb>DxSlU<DcH(43N9Q
+z^-#7(y8+V1#zt02jL@7X7zNiLHhNhFCwPAWxu2CHN(z^hl+^pOWtGKb5E}e45!fNa
+z#?Ibgz3|QddCO~*HWackj5s_-vxfyIMj0pA41~H%6YS|~v{ovIH=Qp`1_FWVDH|FZ
+zG6j4ZU7`zuV?-@YYai?6B@m+J<#B*NqqyeAeIUkMGFi<cRKRvi6%cxAJ-!|S_tWf>
+zcKf>np}Rh=PwZ+y|0KX?>lRMc_|FyqF`R4-FG7FZBg~I5^K{{tgOqwWey^+Hc9;DF
+zMFg6W_Tn2Ijf>bS05Kfm?Io=gSgX!3?l)N={?oyHp_upQ%W+al%J*{%K<D~ZmAbY{
+z3O8|Rpleuu`dvDso~0Lvy3_MAIzR9gp|-ZR(Gb=+@v>Gn9A_DB7rzE#KKOArLHHAY
+z==Wk(wwXx06e7dF7Q2j`j21xsnx|Ij;IAsc1scl!brY%l{RgkxQLtP6y52^s0|o|0
+z$W#V%Q*Q}V@OQvBdp`@hGUuA|3fo4~{zV43<czQR!l4SCVk+XKhgf&_^A((^sMO~1
+zVNHq?nGwYb+~9!1vu-(^>mlm=X^AmZY`OhRZ}oc?MVMBnozd51NkAa>uQ2tC;4|oE
+zW+kKnVN09Mc7(iuC!hJouJ2Atf{)0$%>}1|ShcSEr0O*>Re*~r^c5&-`Ald$MKdo5
+z?lu?aff5;~i5Jv7)rXl%ZJ1>^W8v<wGv1|~p^MG0rHOlIFDo|Oi+IKIkx;Z2F;i2>
+zDUhxSoj50|1|9w~WIb7~c33{X0GPJDqk~|`G1p|#TA$S&{=WZ;Y8a+s4MGEA4b9TY
+zurE+)ZL2w>>+zbIUSQot5ST`+1Ja|@EJd-y$%oqzHpiy3DpCM?-rQHmcX_ebJQ-AI
+zlW9OizDd|3+^dp-c6<O8intoX(yf2Jc5*ZlIcm*6hbnh@Q2w>~0p31KvEk1B@fe)w
+zIplBg{253^$4VFqZ)vyqso$s^<TSJZ%K&%WqXIN|P$kL?!_2}EHl_QVAeDHN3Z6lS
+zN7JA-s_jBi=^{c9#f;wOSQS7N26Sk#-Bl}UX(Cl9p<9vVC*=YE4MHEi5d#gt!=%ny
+zo2)JYBl3Mn*#xCG;l_y<3}4yREXaIOJm2OZI#HdAjE1eTZ%((4MTmLSj2K*-i-A^X
+z;KR4yQ+&8M7Uo9*hxSuto=bjB>be7}-)T_rM@-?QavHXXTVd%6JfK%oh#RL9pVHn7
+zzyMLNtc+~RqICt2Tyyy!l>scL0!=U#U>o}?*TXJ%fXBdFb1gZ1eE1q-xEN6xM-yVa
+z#)vvIpl(A1Jd&($iQv%Lhe>+T$in!Av27^i`FujZ<=<@)ux$P}CLB@iUS*QScL;XS
+z2>0%-8)`QKy~yAcn5St8gH9ehcpT=u7(MHEgH33;jn06EN12|{<;VHf_N?6AkxBd0
+z5Vno2?9)mVWdQHe`ML@MA8t2$ezT+?M3l0mkq&?frUw|h1>2xzWg-EHapiS%4vr4j
+z1Ab_Ap1P}l#AFSIb|Ijy5MXNll-NVq6&vtv4tm5PQeMXn<_=E#HNk8LsSA-<{@T3D
+zQ(_^(C7p>p+cBZ<yols5|Aau#8ZRzZXuffb%2J@6Hu+#;-P<m4bHms8OBcnM@f_(6
+z8mXUPV#Z?C4WJ1x`!@-0>Qr=TPfarxu7N&H0>T~Q=J)Qfi@SBtTX<C=z+3~#(;UPs
+zg9iA5@YcV%=HX2H3Go11uQQNcuO>p-X0fvEh41P{@9>on0YF8R-DSwZx6%R#!Zhue
+zGBbKi2JD8w#kO1$a@vNyKAwLkC-2t|$p}l-HB))sJYTKbU#e8&@q1!$=i7iwv^X~B
+z{{thkYKWoS3%%9ldHJu<WGKRVz96K5lh8u>ub`}gf`q?+_w9BruiL2iSF`S<Xlo>&
+z=)4v)AY-?LrwP&;Y1d0GEI%x;KNtd^&z+{z<2=H489#ScAkl>z%J1nt6orV(crI^i
+z<)naK)>AWmkuJDqS{|4SeEo(@%!4i#fy}zi|H@6j^!c72^f@pZM-(@sz@U8K5k@n}
+zG)u^HP=gr!%i&X<5MT8BTXkJ;^g^)|QIJ(>3Hj@*=Gg9l7>oBjx>;ZMb?+Cd-D+*?
+z=(uWhSC&_<7KFJ@-%@^E9kZd&p++nT|B5zExSI0c(T$Cb3NRcpe(*+{li5TvrFO4>
+z$KSH@0Z|vVNx8&jk`WAN7uC|1pNb?OqT@N#1HystJZ17(gADKC=l@12d6O7vc%btG
+zUSXat`6EdMNkcdb-F5xyj_J4X)k3m-p4N|@AI4eb{rvbKA#GEAnM;?dwa}WZ=0+RL
+z##rpNO?-pD**(DVP|Q{Uj%X^$7fWQYiaVqfI4cH9b*2S2O@q+T>>`a;YKOi)c8*~%
+z{5A9;O01Nhnhz7}>vUUije=SLoVKvp8soARdTmU-U!Q(8dTpp4XNeZfMA6syP}D=~
+z*dkUYjGDNiaA;hfe{2><{kNiu;G#?pn0s*2han9KSqX`_KSOj|7!o98<>XupVG<oX
+zAgxzwcs(!H;-vf@O?>B)pOp~={ho%md;H=qS8#4x5|b}Dcv2vpvDjM7N5YkIcrfHL
+zm^f$O<SFFVP)ft|K2@GFTmNjBEshE=6ogp3{P-b0TMbZUe7(5b5Dr!#YQygv+Pl^j
+zKasdnm<VvK)TqW?sWWnNN1Y05%*P#wa;Ab|k#S7jX|`EpaXXTCrV@~#lERt@7%A?l
+zWc=|1x$m=a;+q^fCFlCpuNwDaJFUrp=dA<{`k?Uq{2+wzsn0FBEhWv(t*r)UkSJwf
+zNZ{-ecu8mS7aY9cL8ifz*=X#5RlbU-j*o0SqC_7aGSi6g$P)rwOwaa`&upGxoXHRz
+zVe#w1-rnA?l&_JYk&%~d9*+~uq7(L%!FRWFrsB}r6AGNXB~b&zl11Lv1gv$dJx+^2
+zZWu<4cw%16psx>ZbCD?P=L~6QSM8h;$jon2;7W(5%?`JzOJ*C)#)S93mO@jJV#0cD
+zw!hJY!Qu;W<=|gS&FWnVN3Pt6IjY~@iI0Cd;W7No<$IireJ|s(sqWuQ9UxwM%1K86
+za@xUWjaX$4^;|}=(*Uxy6pRJiJum-hcY8OuOw=X1a&Pyu9CNb>sLLPIf?qb9m<y%Q
+z5D8P1TwRN{V05q2GsVM`4%mH{c-$}6mf!V_-1D<eLw>G5^pB0fO{FuY;Mo7b#&z*V
+z+91I0m!>Gsi(>A3|GQS8`ZA>VN@1!8VeG9u04mnWADB@H^vVwl<M+g~?$A@kRMRR@
+zU8*&JOWDb$xb6`T%l;g5B~!WEvD8ExhxC5l@;cNkD$<AeJxYMxPhSJ~bh&|-AiUjn
+zLZw-fHP;9O6Al`|Gfe-0`9ZnW>eoir0mMYwosn4tNl?yDYir)6vN3DB-CbMhj3$sJ
+zyj^w8QO(u%IJ?8#1n<hTB4xd^Tg@iF^wZ??(`lfajdfG-OVd!?wr<7vjc;LMI!?UC
+zKAx?N%~K5FB)r!wLQy`qln5KIFwi}Z%Lhp*sd%}=^l$R{jwcpcFI6-gK&if3BK=}+
+zw6wqai4|a-IjeS)r%vnDpK?dIm&`JuA@H<)Ko^YheRNP`zgByp(Fs#_r@su__wmeP
+zTEIN)$S)Ms&(jHM{CQ^>aHs)0;~0pt{`x)W)(`iJ=;g1sj?rLl81TQnZRGNETUb~K
+z-9N-oUB`VZFOV70-&Qhy%0pb7Ts16KO_}C#mk<6<4?wIm*Y&g6C}X_p>uZsTQ~Ii}
+zH3sr0JPa+DxF88UkV|kj{Tw`SM<fq1fDm{YR=c_X<M`x9PrH=v7+nSz@hku1^-*dj
+z+jMzbqVR&{_vQK3IAU-I;(5V<n7Cv1T_o!vqNu+*2LIfRNpt(aXfFRP%eb>S@1W<K
+zBJusPpC?#);Tkh`$D$)Z^rvc>9cSd0@M4|Iayw{(I;)FJt(5MFS4?96KTZqx>+J-Y
+z9r4gKQv6T>_MOcq>pE(5^nR}BgTv!*oSYL^qBETqmX_r7=S+)MU3C(6&DKm7J!#;;
+zKLvpGat!~|W9fsJlSLq33hR*Ll?F?E4S;6s9|HwNq4ipQl3C^pL!J!?KN=4I2D*jX
+ze1GMVrwfVeTyk}Ca-L#t0(_-FudDO?Z;)oFcB_*}E}nI-{&J2)2SS-VT<2elgB8>O
+z*M~@bcG*$u=f}Dhl;d`^3n`2<efo=Ai`}ZqfS)wajdqRT$QxMoTI)|XbvCz^uQ<XH
+z6g{C7Bf`-f;fK_0-yo61xZG7p>;dVv>@jU`-Y5!?h#g0#>T|nWrvQ)>0tPPOCdI)%
+ziplPL4=FMPJ@gHllP*MV4GPApv{BBMA84bF%>6uHad7?=@W^AA;~~bD(f~{!_KFS-
+zB5?>$!|NA{q`w=;O3PjDOBgxb30Pu_fY7+xY%2`9NEfqTX7m=Q_LoVbfU$_d{^W*+
+zy|}bo#i}fbwhiCV)v(hqQoeD7bv#Kam{9hEbQAciAmLN7gdI7i@TIJ{VEXk=1&->d
+zD}K@xLpqZp1=ps97Zl8^=2xcPAQaaThcE=1fYz}GGXgtOiz?LG$PKa}6urw1C8RV=
+zV2nHcl@M%K&@qFEm!_>$0Mtq(tZ%&gd*5@*eoDX3(3I`}A`GKdwYC4wZDdMj6(X8M
+z)!zqeE<%z(f-0o}aCE&J^NE>p+sJzPdrS+a<jHjK&CJe@yvSkj_Tlq{`tgSg4I#>&
+z@-8%VP+{)t4_7|71CFz78C<tL{SXCxCr=fm@l~VBK?A2*UPk^7kmY{lDeD1ioLA|V
+z?6i#>6H;<-zj&d9Rn0NgU?ymVinin(u@`N&Mwvcu=pJS{D7ws3LMp1iMmf5glb1if
+z3XsXqad2=jPMkY3<G-*<!*V||Hzb!w%@f&!<*DxvO~~zP4}*?}H{owDjZPb!eAI~|
+z@PbKA!zrj-p<FSPh)mpQ6Io0LIP(1~BO_zIS<xW|d{M3ArVEC>z!kCA4;$i#oX{GO
+zb#@+7-I0?~>Xj(&WpEN=?r!ss6P?RLuGyd*k!|NW;pDUs<Y8i35oeJaV0Lwb>~B}{
+zO;Kc`?eg*VF82K6JB=IMbN@c$(BNWE(p3Eh)4$5yfACCwoR_v?4hM7FSd4tSZWcCs
+z(@cEqsi6)a6}{}M2COvpp8RW}pGHeO{N->afcRG~JfDIhZVe}xQd9*(&t3os36J8S
+zfAgXcp_DOkU|u<3eLKo7MPS$?ITDmbes4;!B??fl`ga%4nkEgA=#`3DGvWE34ta3U
+z4Zi4DJZxznnGhTq%M?Zv)2`3D4})f>3vMT3(dJ|O=Ur@PPQg*qAUcpLG}<jn+cama
+zSSZ~`ZDEzi??=d1IJv?eW|cds`KImxBl3|k3(%I<C``@S-Rw{spPX%!WkqlUf=|p(
+zeGtP!!u>kdrDa_=&qPiMXxo8VqxKLq^cN=Kry)6S<}@F9;j12pXOtynr6Lp@INnP2
+zo`-3_t9~E`4}R-|b`EYi%C8(nd3(NYC^81}CD^bVRTd$j*bKh=n3>jX7|fTpX0F*y
+z=YQwWu7x2FWIiElyoQoP;ND*Pfb+cGhM-qAI&uG~&Y4`Dtp(5ozedhq4AEWpJ<ciM
+zB6Q^tIj#E)*Ga`gM#l9VwIh;CMnJ;bd^2)Z*dn9Hk%yQP3LOAX>m-2yiYl%@=sF+^
+zTDQk4uZuaAI<I#OidycG+^!WI85C(^=FDDAYH_s5^78Ca_pAvm!rgfP;bM)I0V?QR
+zdwdHU`_%4t9Bd^1jF%4q1D*cG=kr95kDu4GHIw?+7sW(smO$de8{@SEHa$hz5Y}7H
+zuuXCL5e&4w3;adXs9X&;YlSr3uWjtffKr0^6-qb|zBvANWsXqQjYBZL*|t|cQjcLc
+zm}<;Gmjy}wr!^0;|KAx(;EMyy)%J|?yYj-<bUeAHf99l6jY*+>AsWXdZVfcgw&Y|~
+z_)UFTS)W)n?o;9^2S?`T+ar<I?c8>5{cY76CY^hnY!Sd0Nf8yODLFGaIef+`Oy@1V
+zMv8u3`y*A8tC^W0_0NmB=aaz?YPE85o=rp%T|PZ?eQS8y;Ap*B24$L~G=BUi#t#rM
+zdVKOn$2)1i8_um{YnZ_M0b|lCVmY+O`HF>*=W;fsgl4eMA0~r2G(@0W_73$Qdu>L*
+zH$F`U@I<ekJMzYfQrK@!`ul(zF72U=f2qvhCB+TLS}%cF!pCB0f<MX~3o`9%(bFe$
+zRUwocA8-r1>g-8<4lvA=o-Q}qi1gSRL<Ya^CnY>t@6%|2$;Sw2jN?|u6nvw%*dp=_
+zZtBE?L)m&7ER@$tX~oEROgUpYr`pw;jQ0PU5ys+4hVJKt>p0vJVQ1q~IS{GU0NAhK
+zlw@6Nj=ehl4$Sk_I;k$tOLT1PutKrllZ}uSxvk%`U&;*Csx_g^d>C-0*De@uEVvtG
+zwVl15MS40#DajYEXQz{^_c;C4h@75Y+WlXMJ+F#xV^M5>$X*VgzI+@3onoPMVsN8v
+zLsxJ__YHDnAe6P1AY6^aw*sE8cM<|WUeo>w+x-1uiQ;>0h?@R>V?n^^q%gqMmcVM>
+zvMDsn!^T$!**@)lX+ojUk3bKw2-ki0OU>7#u*)wz5ITJZ_U&RFb@b)ulSw9!8rT}W
+zJzd7(URJ0S7X)7cwnI`%px~e~sh=fMsFg<fue-m~oh$(ZcKbuXAJ02kvn?+7bjV~}
+zuqK6re|1ApX+Cu<^KYd<N(}+w%yhS}u5V!^={dj4An=$~GQ(_4_v;8Ugg6Pu#*dDC
+zpzg8B<ypQCOYd<%H4_`F7j2T#(<2X3q0KGJzVq{At@CD$el#yU&bx`<!Y&03thVv_
+z2fQoy_y)7yCkMJRmHiDu+ODgY97y`^=W=k;XMC8ZW%%>)Y<cREI>var+h-Ja|DmQy
+zks7*!k(HNxjf3%ftM{+obl?Gt*Oh+pgn6{hVwuTQI-|T%wqf1a>W+VyQ?I^(?#&c@
+zxeNsk&Ryd%=#P8eU|R6ev_+facC@%Nde{DZ`ld{zgd>xlOKgP6bK0wrJkC==_piwD
+zn05@8i4*e@-B5KG9^S)vi9ByrWRG(W7E6-|Xm0Uh$(e=j(+}&l`YaWbRPnl1(9}y)
+z)|^7IFfBkW(PQ`e+R2_xc8>1c0t$@UU+ioQBT|O=7Dm$ln=H^;6C6dQkiB<Wo<G{@
+zah^HrcQfxu%y);z=XFLY2a!p7I2HSZn_vF$81{P$PP532iK3#{j3)R5|LG^KKu!4V
+z8#>V=7S_JY-9unb-whd)zEFra!HC2`Vt)SbwRY)!O-ybrZVsnyLWd1^4lV|t`T)F(
+zwGIRfj0@CR1T3n^_)iN0Hgov9yE_(_J#pTQZMn!w6ZUX|`ilBw_|(nCxX0ZLLtg}=
+zKpEbjWwh7@Ynj^ar~e3EUS6gNtomv;k+ih9f3w~zDDXEnvavkya?u-~^hbG{taUj<
+zuQ+^S_Bp&KU#=}5qoXTNfp-azef8Vjk$)##^)HxpVFWF5LDpewX>nU~5FQ*JviW@`
+zknp2AIXN9cikW}R<_jCmTI6E=JGzZOg7z1Wze)N1wWuV_>8CF<fQX1XaH7J@Zlo+f
+zjq-lCp^8Kz-HJeuv(epCUF^x&nn$z1isx{(X0}yi%EW5W)E7iv^#-%ISBj-we<CPw
+zZ%QPe#fnYD#q7ZYq8`uhr+Xh>qIDv2<BPuHhq~^4V<HXA?7-k!$VP_eDS)~8jehNf
+ztE8lKvDJkaN62Z4`#H$S$cdBN<t{EM$+sx6fb!xn1F=-AvGa|+@8YpOAC7Hy$ZUoB
+z`|Xa4Y!-`xh=>8hM+D~h#T=0uKLzWAzYoLLS;)<8Wjq*&QDM(vyM+JtL>deP+Wq_r
+z!36R;?)1iy3i^@@=3ZvO-qf+|^2Nf4(Do|TlL~m8sY?th0sDeb<O5^aqSo8Jn2C&n
+z*wscO4Q^sKRpuK@M@^AJbIch^O1B2Kx@cjthvJFCshZ%0lk$@EX~Xj~*(|bMG$b#2
+zfyIVBzTRIS&lI7g=_?EMo=v}^YPKg56VVxTo5#)FjTSQCT~fL=s#n%JAJIxm8#MBx
+z;yWU6XZ{h&IcE^&#snUh=K7RLUbr5IOy6T`(J^gGOzFa*I$6Bx|IvFA$<>|yIJF;q
+z9A8}XN}OTU%UbUXBD=D*EV7t-1D&2~%r<jbAvD`ABL;mu;w7h~=xoQ&rXv`)!DQ&W
+zf3tJO04&Z+sHk8QR;q)MzCPxJyI5UQAABZN+Z53?znaNNNexTo9c9LHU=aHse7sYR
+zJ3QzS_o<ZEq3^p{E&`A*p7|~&o(!gL7XM}8+!=DHs>(|bMWDn%$%Mk9D0g`}Ktn_0
+z3tn@yFcA3V1A%rmTlq;zA*rd@KYsim7ZM^}SXgLx*@vyw@A%f%+NU!P!DBhi(|tQC
+zuKs+V!bw67L;hWv<{zQK?>~hAnz%Td+!DoHKAwQrX7gXr)i-!oem>JNYdyzKM@S@}
+z)AX4)|D>XOUXCPv7LQF%_@#jZ!6x6c3C_Q=isi-zG9M5r<JJ=-rl|IJ#8%n>kWf$y
+zfAqNBuQmzLguvwgnr%X}IV&e>A9sC7Ra8_)t?t0L`#kO^iMP~@b2_qdgq$oMXB@G_
+zypz_KxU>*hs#2^>B>bKnbTpC`_3;;zB`Z%54;F$qBX~yY<nMn;!C7R1zigM+uuxW=
+z-XSvTa$4`+w>Evu!<q=qa`e$jSCUWf#m5X21L9V;i%e&S2<KgiD1%i>HnZ5R5;HR+
+zXMo&huMeju%hegn;rY8fv(^d%k4tLci>5i}-F}GuX4m7{+)OqL#B2@|=4H+Fr6u+5
+zug@;;hlM;I*8}HUFUg?P8zkk2z44^)hh_hUwh@DWVP$$BWm#dv_ca&5!2JfbtZtk4
+zD*vs|p8-Pt(X@jZXjLTn*${v-wD!*5b}dfG2;+zNHKVu6h}oYf=x2KRx3t~uINrtL
+z<g#stEB@($+i&;uG-{00ZyG<}_3|HQj&Kkung30QPI(KqR-NHMB1P!Uie5@$Ub>|w
+zf^u+T?A$DaU#mJGR|mC7o~D6WMK=>))>UQmu{{bN&8&|%NhPD<H3J40zO`~Sb;3!@
+zJI`4XMj1UcsB#b{e`Rdd;S-W9@b1S0EJ^D0AuS{a8yn`=`#sud9FY~r3rW)3bsrg7
+z&^v3bQD1z(+Y=}p&oH>F>-`^B-{&imufXP3Cc3#SLZVTqsX4w6yr(9hu!i$<JeFRL
+z7DUVW8iS;)11itQUKKnpW;Qo?sA}0E|JE3`J5KXT`=<txFga607dbj&8Is%@yH*<1
+z=fMxzBt#Oq^Ytp(db1eXV>v^(PwX|D!wZju6x!79lEZ3j^?0@%85cKFqtj$g&*&-|
+zkADkUrr_6AQ28eevmg^7X>EuNiB!Kdd!{rimky=%N7q9BnXx35d>rQ!ld$<_XVFT&
+z|7d4DS4DxaZSeX2>zCxd<|G2OlSTnJ+#=T}y@qKX{%!MwYW{Tkw}98R0P?<+%4gao
+z@B5BqjrKj0>-~YxEWgK@Id<k4S<oh3SwK3Ip5Ohp!;j<g8(JS5|4uHkl;W=Psg=Wa
+zTOWgk*T(YE?{jMV5M)|T3c+2%WG9AD9)foFj{;||wZvQAQw2C-BQbbHAGkj@U9Gpf
+zc>~`~2(r28$B$`VS}wMGh~@;x^ieKkGzqXnn+9LMAk(4da`~+|KI|#pn@dYe3!J_j
+zNAqi9{cjy&y#wh|cGLCw7}}H~AZa?PjL!s|f^K-e6;Jc8{UYKR+eCZrPfz@&+ZD*=
+z`SsRRv#RosKHLutpGBl$m-?vmz(~3;b}CD&<6I}nU)__zOABaId2{C>XlqCG8s;|R
+zPk8(M!g;8x=``zOD}YToW?^ALu>aBr-a|6C{Cg)rWN5ez_8fpj#@9v{(F5Zou@zSS
+zMkXj>_}N7Rn0yP`*!<bs+Z!1f$sz>ZivBscs@fFMR;~v8$wlLO-c{FD=rW|)n0`A9
+z-L_;WpEuSFNwe8!z0Ps5-8Fh)<?OOxJh7?;x^e{mn#$6l1$$2L==a=`-P>6k<Q>hV
+z;!f$#{z()N%L_4aQTx9vz^C{>osXo0{mrOmcIk12M(+~Kfp9lgj$4P4bM*Q6bNzdY
+z<{P`BBz_61fzq|l{J>Wk&Ca`2S~XU)QFrGYxg^YjWduo!JK@Rn-?`r)jL_Lq<V9!u
+zGK>N{x|N4~2bF}gIc(x%@aDepQ6;ZOdEWkIeYm_Q*4GbXnJwzW`BJrYXL{*EhEcxa
+zq?#N0&UuNdn8!+XA~DwLuuKH;xnwcfxhWGlTy7*Bx8~hyPG&kBi80!Va<FCfXRl=6
+zBSMUJ%zdgz^SrOSQ@M%WB>()eMp~hjX-qe%$`Ul-M(b0V?M8sd8ML)s`f|Ur^IFo4
+zZ4lg*Us&dcQg(iGdpl6@GjzVo%gKyUM0e60^xw6-zhsQmZ<B{633IL8<-46a`G{td
+z7F|mtR$^s7!5@&W5qPBglGrkU2Te%m!b7@pemGhqKg~x8iy)XG%?`&4lP(KOM8?Qo
+zd?bhcE0C=%a$F635CoN!I*og5)E5|FztK9QJ(pB;uic&ktT1pl3->$$sYGPq3Aynn
+zx-SXNB|2S4v`DJnsTpt&JGqbrnO1FN?mO9jwReaCtLMzBwijCLv~mP|{<i=9d5glJ
+z+)@o1`n`X()iru;6cM_BhHHG9aXCOpY7+p$!|T;;IWu|Pa5E2xjO$|_=(v}fF8iR<
+z`Ntka>SBR~xzyeNb3%lJ7H}44ReJe1Efl=B0UDpQoN6f$Wo$MyY)vo5&S0-Q4sr&m
+zUEWKLb=Agv4Kb<#5Aj=Oend{ky8wd%8a5VxOPSdm$U1a#4PD&9G2;A{g_FQ*97QJ<
+z@`qOv<XplR7hi$?9$n?ACkMgOvmNfH!t`DQX{Or_i{^`J(Dh*ciS9n@b5H$^{;gJG
+z&~fI;j8K6y47!06DJoi!-oGK;39s&A?0w{WQbvZ^QvfZZ8)z_mluiNr)i%C5i@Vt=
+zKesgC<ACE?Y~rf}Av`1}!agAWC}T~*agLPaxbbGx_0qthOeZE-)K4jwFWh7(g0*LC
+zy~!$0Hkfl^MpZbk)Qv&6nuUm&fD|{LLM%^}>fM4k+%kLyjEIURG!N6~^fIFT83jW}
+zmzC;|WWcvDS!OZit$P3d%gpEKUR=V6CHwiPAnCQia356FQ1kNl&<?J__|)3E<tWBj
+zxx)@ItCY8n7cI!tu<>fD8tHLo3%u~?=_ndLbM6qHx9XO0Ww>nL(Gq&xe+qo#1aag<
+zu$R(I$QJpA_&r^)o|DVV%Cb>0vWk-EO#8(+m_wL15U1v;H0q&s-DDV0CbIussWl*5
+z+{vRqAG+A;LwI{~O2@%Bzw<@D^GCFp8#;qyk%S)ANyl^k{`#Z$17tx3Dp!e1wye01
+z<2~N4%Jle$@zrzH$bCvaW0hk&%q<oFnRoQNLc_5*USU_MB$t(-`KN619n!ecpenmE
+z>@$N;Ln&hLgd&BLbqLE8R^Wfeff)LEYyM?&@&don-JE!x(Hj~z%mYK!)0|cJAOI?K
+z$gJb%JE}1S_2oK4A*IKP8}|A%1>NipjNTZyF>chF8?MF)3a!@**#6P$4dr>VANjKh
+zJ=5IOwDom;=kJitv~kcJe20umDiFDAT$Sg9lbMcKQvWczX~}zXG~<2J%;yPe_;rKV
+z`}E;;R457X8@E(cr0UgYS<puPx9K5kl;A<A3(Z-;wrsy1uhL+JjqtTKZ9Z+p2D#3A
+zG^G+p!jDVDWgnb@=h1*W)=vb^FA7}lb+L`0qN1KH%=KHb)EX3OgmtF-$XQu(!9Eb1
+z{TU703~6r{$E6C8w-a9)-jf_g$r3g1xLH)96Mq@-v&XSR>To~A4>b5{nZ^MA@vb07
+z8Vq+6vv!uVlq%2%m48AaX~l}k+UBg^t9emP{$p>cNz2YJ%lAKm`j}(w>m=|ND`k7u
+zk(p3hlow=Q^w3$#_E(Ki9ZP}{nUF|*v8KRyQU|PRqY1cWv!aouBL=-3<!^Nf#ScKy
+zT1Mr10DA|*<)mhiFd1_Z@V@!P;r<}vL}n+lviQME37e%;*@)d=2ekV3ZPK6mTa|%Q
+zVQpDX0N$11LcHK7?yQA=m1=P>^yXRS<JIEq%!<WX<3kzZf%0ZwY`sy8`8+P-u4qHh
+z28UEUX>0FI#s+n6(AUZ^FFdMgU4i*73ixaTVU#f7@3qB8uZKljM4>%maAdj(46)D?
+z5h^j~wE!u*Wo$z%kQVgCZ&K$unT5t-^AEZF`9?2A&E|O1Q1FF|EZ<E|6+yXwuGXMy
+zzTL%)(&;CqIYZUBDGK`~;gqVeu`wgDu;(`ZwLK^3ck@k5&*xsL8vfU-$o_j?8Y<e;
+zNNig=L0{G2USasE?u}dnEJIt}@LUm@#d8+#++`U2bmmMt>8p4??dS|~8&)mo9!81W
+z$ZxJ@DB<XxYC15l`~BdgS{kj7{y18ZlT0Mj3!a0xYj$G!cu)QnCR$2FV(<K{_^bKx
+zx4&GUW%3F}8rAvV(wGL8=xK;{@+1k0TFo<9b4`dJ)YPE9ulNGBv06`zz<(Y_F;DpX
+zuMP|^x9mq~UKhit?=5b;ufm%1i6sY*jWofkbr>7eK6$@LJZ!^<rWVn7pRcleR;&jw
+ztPyjW(56;<O*Fy$?kC36TN#*vucLU|+O-?#eanrzP+1(eHj(R$<;A__ryB5T#PXkL
+zUtTYEn~P1{AN67K2I-b(>sb*U&wb?q<OOlo-d5h;JfH9PN@k3JDxCgt6S=w>LMoyW
+z2B8sGazS9i<EfFMa-lpJ>4_aa2*Je8<4cSu;0XTe2Me6;?t7`2_3DudG<Y=$S3g1}
+zPXPk^UDclyHKUGHRMj<h{d~G3BYs=ZkewIbY5kUW)^OADPCz{^BK@_b=*>It_}IuO
+zr|;#c6%pqXz#Zhj`pLd@S6}0+9I1sa+7sHqeM?Tq=56itm!dYy3CjR#&X=&#A5oV;
+zyDw1i+=g~OyvL;wenmTf>n9Y_R7lY03tX~V@+H-Kvx?Iz+Rg`RZ?C+Myu{0mQP6Xh
+zOO*2Ld(WmvBoEYpvPR@GT4HWWL`f?C#B)NlV7MS$dS;x-PP2`g$|WoYI2?oCUC;5-
+zyl&K%G7r%g^Ydy2q39HM4P(Y1XQm6MnA6%osQo4=oBb5;M+QQr2yH1gy9h<?k)E_h
+zFr+k0eZry0SyQX&h^o#YGp#&gSf6t-mkE2>q#j{+3Vs|VeOZ$Nw|PLisa4UE&!AYA
+z-7rCT_d~MzfTXPbOhj9pN@yAQ^}H_bs1Li^bj6N)*r_s+_@lA;*2!k;UZd^mMLVtE
+z?^t+2e=0hWn1eP-x+W}dynhNi$_~*^!upSe;7xgckcg@(WYbN|+*=xA&;av8vES+^
+zK8J`Vf+g{%6Vm6WRq1<Denuy1s|GYLA~|2{yDPoJ7qRv){-`po*a%b-+Y24$k=n3;
+ze}^h|7vJ8)evcM!$}03y<l9XBO=C7YI<*CUqdRIZpY!lJz95cw{W1Kh7>HLTD7_V-
+zP(MkyYRU*BG6H7PMxCCR7{$96GVulfVSX=t?hy*)B8+HDeEg~P$ws8IaEufGz9;H*
+zB_OmN0$($L%STA!B@1qhZfkzfTWeT#KjdP2p`Dkq?YI^l#o6kv-dWgOHi7h~nOfQ!
+z$#rQ0Zexb0%gZ1foVlTtUHyh`vzA1GQw5Y5W+9C_e132f^VDZ-g{9NK7kzhp+27m}
+zxB+#=fK=iFevqsAeimsZ=BnlJ*$Z`)$7a=$uhR&mX7^_vA6?3g&&@G<_tZPA-v-TR
+z-@dB3$W<N@Rlc0QX5k6%H^Ul~#-G+%7rB~p<{RpWutIh(u`zHi(n68&>)b$S$8tKI
+z_-k5`-_H6u5oW+Te0yhMeh=4^R#ubu|M)Twm>({|XV77Vfi=S}X#Sf-#9%)8%QzSI
+z1Vwjvi;fA0)a@QwF}Hm7@~^<#MH4;^b{PXwcvGOeO&$fKumQ?l1H@YjYL`RrOGb%W
+z;x`sKc^K<iVa@t>kToK?>}+?~JHSbSG^YFAzY9KS;v?ZP5VyxqknwydkEe%Z!xM*x
+zV+6)1s`Oh=`0sihfOzu)hW1V8pP(SyJ8fA7%CUUxYO|H|*-|5ShPRI72AVzU)yNC{
+zg@KfsMvJL*758~)x;g~o4$hs8e^gsi*v=!qH&H24x7%+i1*_)@@KLTHD?*F#ReAqQ
+zc4)YXbC~Civag}#^RF~4e+juT%O{xCKC;?c`>CsiTNuP$$t8@<NH!9BHoqtPi6z53
+z^)KRkAmN4)1U-}+bAUxnKKau#1QhHN$mcV*G%E<F5J01QNYBf>)*8Srl=-5Wgh@l2
+znU2_(V=bCsyX_tHs;cg0MdxNcY&;KoBQp|{lq{-I6qR^02SaiYdO>ry=dWW(*R8+Q
+zokmb70J%oa>tfpQR_}d>jx+G)vHMMO0@Jc8F7Q`17S2mtVNXc?N7R<}=*^JIXZ1U1
+zqxD*AhnflM$c^ab;mqOt+7XzPz(~*G5gbG3`-d-3f7vnXonMGxUSPQJU*rO7ZxZ1$
+zYfl}INOF1}@V*r#WC}Q5ZFVFFTm{B$)g(;Et4MtznmcS#Dd^8C&<Yd6SVelRda%HV
+zgiP;;$x~W-UT#Mtq!@~5YL+p8m<3<yaXwA&dz9*|7P_eQAjU*%_4#8_^n|o%){d~n
+zZ(AmAq3qwM+&OeMS{>q4tW19#m!D~l)N17h;>6AtxMc+exPTyQ@!h=h+Rg$RmK$dc
+z3+)ma;y>HSm=lP?_z~LHq?D@RgH8kL;y$oVDDL*4TCWYmu&i1qaGh;nRJOD5ai=XI
+z(0QNbwd{%w161uk<s9Fqk5BKHD24f*=`OoBK&ktxnt-$@QpcI+rbC5K5oPGccF&J*
+zhQ#Z5$ILm&tk+i9pRRAi8MhTPEBtC1gNrF0TwO_r)#do-=V`veP(vQ9xM+{h)o@>D
+z$*ix9zE3iYZxZGbHeS@9)!Cn(<}$-`Ifc6u7-kWi0T8X~fRd5%^z>Z++~nlQ+d7ni
+z{Gbm@1JG|D5cB5QvO`!@-Q*PB_{`Mcpv8V75Lmi4&CP9K{0No#t7=iU<x&^7C7qOM
+z`PNFx)NRkeYiFI=0!F#=L}<mASr6!=-jIrTIdz_kjDP+T^e_PgzXx4o^TSEZn4cpB
+zfj*f?;EY9rT&?Qe_(6P{?`$}*Ace#1m!mRRlL53rOq!ABm*e~l;*W$9Vy)v()c&)z
+zo%Uaw$|_Vk=K*x4d0r$UPNj!2+>W0Jb-k?kZBAo2NRTz(->F~}>sbtaub?=b=yFM@
+zM=P6xOpb+-C})lAkLX>nBc^VkB3W&hXuN%+e+$*cZHWsnE$l!<PIVl5(!69YH5wb`
+z9gF?B6~Z|@Df}yeh9raBSg30Fee7wp53Ws51FU0;sIR}t;<0B6*5b~}(um(_3y6==
+z`eGESQx;I4T@tacHfp2X)L%ElnG`k19+94vTmAsLYm<DCL_XdIN&kVJ4<NLNd#;dH
+zVt&lLDr}B*v9yHU{xIhFe11eeINDarjH3Qe6DpJi6HW{fqv2cJl0MH<tKA_7soI{^
+zp@sJ>X^3c!1vRM;P-p_d>5L<8yKUS52F`tY&R)F8XG@J-6K3PnCb95M;+`u`h!h8R
+z!i$2_@^+sYh0QkY0$eUfVeSW&nCqp%F;bVfGkl<M(Dg*8rfqA3JLMt&W{Sm;99?9Q
+zO)#4<fbt{qr`t^5)rE>e5Zu9>UXa{JCC1$S-BH=MHL-m)f&1^+fQkp`1=iJ@v#?L?
+zkEvgG6vMLNeVe^^#hzbdqs4A;w}<Ssdrn4}bhpx8km*(vfWm<?zdM<qD0Cw{X`YJt
+z$r(jVAH3vUm|us;EYdHKnYJ$3gN9UO%V_wJyGU3nN>mG{&0v?2@=Oj7mc70240wT=
+zxSzkEc)Honf=1H~TzPyvkvuPr>|2yU^RNf-sochGj$4E#CMHEe8@V@iHExya#9l2~
+zwbW{JvVUO5iQ>fTk8=`)mXJ-DhV<b&7&4gh`@!74W*=oE^F$9^Sf7JCTU$M>FOL?Z
+zs#~sWo%iheovm|-GNJ+kf>p(y1>L{WKVGA_WjKRZ$z+AfW<N+WgHljsJ}P<V?ok+d
+z+rDptIe!_EtDYiMK+YyxkeS>)3`9nCShD}8sU_4gJF{NSbw;UaTJXJ-6FDuVZYz#5
+z4VbcyS^kKlK#A;jEeVMr16jSzaAiWBE>&z|?DS_!BjhVj7bN*?atdMa>0eIEcK<_Y
+z!=P$3&97ISX3?8O%0cGN1)^J#4b2|bgNe$<+H1orgZK8ML)WBVe^+Tp2#Ilrui#5!
+zh0plDj|S0}n+L$AMN=C9LB8MlW$D-w-)$7@0Ptr@g7^R#jo!a0$}_#oeeY;k<pS|?
+z83}qn-pkAogF`;H#otyEraF7WO3t-=TriPgLnjut^_xwlp*)ca0^XjI2ZX5?rJw)7
+za?j#`wkhDBYS3zvNAY~x)y2fFS(cuaw<{yVQ)sP9di!hBBp|Tw(ryZAekrrEx@fU}
+zgbsi`Z#m2@OM%l(THoF!Q;3O2<8l&wJq~8Zm<_kWFTdWE4t!;SFJ=A^oK?RESG%|t
+z-#pHiWZZ*lDU`ef>HnS`^&#oA@LllQUv*+mk?97fk>Hsc9Fr}y)voJ4D^h};xCj!2
+zJO2ze{ys8OC?C;YHlg5Ku4ho!i*6#omi#WuGI#$-p8^?-PCaj^SZcy5UEq0T7`nQ1
+z7Si*^jlX{{m+%SmrTpzZe9TAveq{J|3Pig|+kV{N#uH!?Bg4M4*%A&bIBX9Q>B4y*
+zG0;y`^NOt8G`r4N4l1n&-FQCI{Ug)<LuJX4AGTn!=L0_*mNANT|Ia^c0OgfPE*=l_
+zK!eOpuje=QnGT~?d1MTM77rG^<wf|n9B~M2O%W1G^`9!KQp(c4l59so!U)$v57?%A
+zwc}WU5zr-kErh1;atGL{&mOfKuUwAXOz_sKjpF!(!?<vNtJ1uo*69gWdF_zCYTn8U
+z{r=1*k9A{nAv6CLzFr#q@;TRO@AGw=FoaRd?zQxwbk@o^&Cbav;!L8@KE)QHAPPfk
+zpZSYr(CLb;w&RB^{O7YmJzqFw(1?ytnGdc|BSwm~{fk3qRjlPTNS7NoOGm~s++Yb!
+zd8Zpj#HMd1J8Fzk++2z_dVq!TeQz-?ITqeSk#g5U6728?y4FfUcA~obj8m};5V--!
+z1F%Rs<I+XgK09pnLZ_5@jP*jD$K<%A!v}$SdlMA<p&as4Jp>87oJ<ZQT;^@>OTrBX
+z@sz3SVX8WSOuCrF#0;l^*xC4fd&YOZ(0IgHz8=gQHi~!MP~2CxtgcpNNY?dRRk@J6
+zNge(|NSZL)q7*^9&OT14Qvw<A=kGR_`;>vmNCC5k8@%p_p>dEAMMZCSSxN)9lF4E#
+zLE{Ht>6E9v_w>QI@<jOCC+Vri214IT0XrfjXj-;^D)y$!wRY6c%8n8}NQo_rtGkK@
+z@Xe5hO*B_fjX`j|B{BuPn?l`S{bF8HN<EJG*%&YSdU|vet|i47n$YGAWTaIz+6)Uy
+zU`oD(gRgY@hlY-g{i9P@Dv0?j?=ug`7;ZGwfgc_m@1{w)J3{`Bjec}i)X;(1o&qGd
+zXjtC!>DARx0fg6-+<C58r-*YqeieFTz6N^PuYWS$RkV?Y-o%Vy132G9SsaHktvT)v
+z>{dVLTwY#x<X0p?xb~xH<jW7=d4<F4;6cnj-A%L*%#tAH;T2hOT4s$iC3g&us%%J_
+zX$E2@FkBI%ppK&<*NVd@@}kvKf09{WDD%Qwf(95V<AE^TW0)OEIQ{YSq4P1QH;P{-
+zoE}G2@AhvYFbj7zBqXHhP3?ZsfKC=H*E_3|8k`{ys)MIYOwTu|TIv-@X}alD<}JX1
+zv<2P^cM7NHF;G5I;W7q6k<AfB5@ArABL>~})}r+UU*%et4J!6>5!rF|#nxP;-d$@I
+zRVjmd-`|OwdcKCoC+Cuv+X{cwaT7A?fpcXLylJrmH7Vz}jn=CST7`h}vXyT~Mrk-A
+zCef^ahE!<M&0kZAzZEH&U1^2hel*@nOUJUAWyesHqg)CTDG+(2JocV??cYwNyUd>=
+zYQdIFMJ=$F-8?<vZsqITuuPO`wq)Zk736;ddBIZdS`^+i(S&3S87aFvU^kcUKdM6I
+zfa7XK5epLC0G(<t{MlSO`(e~`_Cvq(pN5%<gvBj2Wh)nU^v_twI!u@9CE#ml=TwNi
+z&Y@c`vLSlqXGL^iN|v(}fr+*s7A(rl>@Uq#fksIHdW=9RO-Msc%s@BUf^ef0Rg5s#
+zdBSGZULf5uGzUz841Jg)-42o<qOr|;zc8HUZcoQny~8u)!QmmxD#^{m&Dh#;#?X+M
+zVf#%7J<xd<>_zo~&ey{RQ}BDBfMcLspu5PNOiC5fP!so4^n^1N(J=W}8V24-ZW!ff
+zNkx&Gg$5wJ1R-E~LL+dVka~J%W|(ZFuYY>36V#uyEIDHAIg=-UoE^uycN#w0;>UX-
+zct^=(_|^2#AqNfHk;!Wm*xUYV-kDJ1r-&BY)U%I^n@jP^is-M@ds+x)A_U>M_aE=I
+z7SR)<N1MZf0kuVT%g%(A%sNS;br*;QiR_{hdwAhIkTDbOz{nQh_5iif<LIedkc`$R
+zBZ$WS-;D{f_k~#2^|0C0Rb{(RxqrQCNOx8sOQmHIK2uIi5kr4w4iB-SkfBX#uoeuG
+z@U7g1<jCsz)gIL&4A2u+!v#j<M)Z-QbFo>-YmSgwK{~p>v8B#*+e>Np?r~2D5bmn1
+zY1}3Fz{c0?r?}#G;@+X%=0MEGhLl~F-VCeHIYQuNy4mHW#Fnc;n{V&}%iUO%V~F6r
+z{u9hS`V~du^{L`N<H+QwTGm^1+(AbhoLmjV9u6ISzrts;`R88yVKD~m_`)JShNHet
+z+vTa$H=pn`A>h|dqT(GBA2r5#Tij2>K+nqi&NS%`obTVii@EpJ0TcEt`sEF9%kr{x
+zK(fKnG1@8Rzw&C7K|9!Ac)eY>#e3(EOWyM|%%y-UI$kRcbwD^WBssHneh86@)XfZ9
+zXubXARJ+HqDgua^)yd0c2uUoxz%tl9rx!npHsfZjHVS4$3C1Y6tIKB0)V9j|LED4d
+z2X&%xbJ;?(9h0W()tHtr>3&@m+}Cpp#W1k5HJ92g8-b8rR7D4{t>xKC&(E*=^zUeA
+z)^zeFiJGvOOurA#kOD{wv_O(B4?}sBL`H6f3jRLErp2DK<&-DQ&y*fWKCC=79NLo?
+z@uPvzEAlV~QQLN|ay(j0I`->n-~d_}zB)~_jqiB;Z0LLS-)UAHa(^u~uc^9$`-3ID
+z9p_Ek$E|rKb2`CTiu&3n0>6Lz1y7`f1G$}|uj)Wo*F_)>TsdtE6-Zq;yuc#Q7Lf@Z
+zf-#pf?BEbCQGbzeIw4;k#k`H+FGe5ezH4th8v^bahLD@YTJO6BCG&i@>jmC+jIND}
+zG5_w8dl6Gp(~{4U%3~F&2C@P+T8KYb@WL1eI!b3s$=vJ28WWHOHCa33FLrfEEcos`
+zo|Y)Ry8obp-akm$*qn&|guv+vCd^)rP4M9fx(8k6Mur_A-Q3%d`{<jSmo%J2;Zqo*
+z)L6psR%6cdMcrUg7!IfgsV+IURnZ1_h?*BL*g`K21F?4gD=`|_lRUsO#^)Qv)dgL|
+z3qSi?t3wBL_Wdpc^;qOeRZk5ZZJ8CYHk4!lfiWl6x8f6$LMECGfE*13>s)DYlykmu
+zB~nk-Lym?7gfdQHl&cYkbN?dP?wlf)=nXfWNjKpd@BNqM%rKHY-OswYu?BYGec<6%
+zL%@#x!_`w>!*m95qZ=l=--dhQ{zwd-#54D;gSm%rWD^a96;>ektOnT`&Ns@s=!~Z7
+zXh^WWVokGT@jy<(5h!M^?{~gYFsto$KNJc7!|>dc=idIh96GVNid?H}^e%WkzrozW
+z2>h~?af!__cDh(D@!a-cXW3FzFk1qhqX3Sg>WxDtJUvmkC7Kq|PzI>8SJx4PjBaMo
+zygk?CMp&Oye;X|=EyDDW5=5p=eT^)&9Z|3-|79(f#?VjLHhaL)PB9yckGiS@k?tCf
+z6{qhp$<J0m=cs_AR+cNlX*5|&IB1BKh={w4ymEnLGoQ!_k3NGudqmtO58QOY-@-*2
+z9%{Xdu4BMHrzWvPf>?opWvly_6AQ&slq4aS?|K{dyh{tI!A*$53qm4|k>f$cW3*3)
+z>Ygwns=TR>y91$lqi%EY472U*i2eg7MkUC|{!u#+T5Y!YY&RMVdfwQ~$oZ(u%v0Yk
+z?0?G2MwgHkh{Zi|Wx=Y4VeXm>^!@<P(!Dz}Ilite>&XVJeWd4fHPQnx1IubMf`bV&
+zIo%wS`ZF{kEo|>&<WVYwz7|7whKuSFOvi&|Dl}&ttK*6;)|;f<gMJfU(vXi=RYTyE
+zLhGBuvmfsA7vErAzUvWH*=&{`ePJUPWlq)tVCzYFOa>2BQTtSdV*-!mln}&I!!oQq
+zkjeO<?u7-T1AB}@y1Gt_a&boDN%+N|{knWRS|9s%jzFHRs*tVX*MLDK0fsGysJ*Wd
+z5`kECOBfNtdy{mikN2wmbrWXXgilH-Z&tbf3h3yxkhP`$v2xf5v=4NnX`$F{w1jYA
+z_1%M>UA@zekhx`YUxh%zN`qmnn1u?YFC0domZI5-VRcjLX=Cm_PfV(pg(jf6U^dm}
+zUi>TM=H`Kk`z(X&BTWItzuOL!^|OiPcuUN?<Q%`<Hg)+|Q)+j&fc*y5w&5*E*MQdx
+zj~l26l_P_2LLv^1Lggf#f9rge{)6Py`0$>l1HrOtc(vH&)M+T}0sx?D{P!2&bioka
+z^wvfsYN2m>so>#U?(6DU4NfdSGwy%2(TP733<JRNZN-=zIdf!DZc$p9%zagqV>Dro
+z5}Mp$BgZm#&K!wciMfx+Ig=yFF*(DSBV;@eGH2NPdH#s^_aA&ezkL~~{v_9jc?>vy
+zzL6%&+k&tcF`X30qvaKMhf>nR=kSC)Y+<`I6yG}GmV(L>03f^cea|(x)4mK4?E^5E
+zlzy>BmE!Zf(C30)aut(9dC=l7n{@?%j{p|C!0vk?GrUHYpdc{csm(aZ|2+nAY591j
+z+b5^Ts#5+Fh)D4@dw<)1VI4^txZ@B&P(JOmb;rzGflq>lI&GhDiSXeE{10j;V2=Mx
+zHx!1ol7svvrQ12LdX_C#+|%B4>@+=BN=ph{uq$#-tFyUUtfBxY{+4sJ8)3rXlU0h>
+zSsBxw#>gIIH@bQ-{@nvgzrJFyB|@DwY5e;+?W1w#J$8Y8J2t;>`X4PoL16w+(}a>x
+z$B0miKe((Vc>Dyj{1wO%LfqflQk3Z~9(Y+?sv{REp>k7J*vZ;j;@b@#4Run)q>-5J
+zBzP_jEf<r%vr1X&z@I4$3x?Ok7vo(?kOt63<yi)o>~VK8tLfHUmA%D^)^1A;<iAZC
+z*Mr{MKUQ)GJyp7SlgCyX=3$lgkT()#Ob)W#F=_<MERC;n753_lF02(0S3lfsKYa(0
+zOphKIG<Tv*_55|=mdXz_Ti74L((^cl6&n~v4|4J<cI}nY+m5Oqjf^0TUr!^J?AjT%
+ztis5My7utG1SLaRA;YHD!$Q66$?Ks9I*biCNBi7_@$KolryNQSf)psOJ|M6$O0z(~
+zlf|;0*V}SICJM}b{h;OOPU5Lp?{$qCD>N_$)upIsV#5F8HYtm(<4-%_BQnBbRq^_f
+zkPX0q(~xjdC1P6N>IF08o=wt3w`+&zEkFB~b^#WsG;Sov-Rnaoe0}1iEU(KBuiFAY
+zEH4ed<y@0yXK`f`<lgS^^dVsJsrUEf%*=RE)v9#ybOXZAOHVMD*7OzCZ_18p5Zy*3
+zN33G*#nL9-F4&9Jh=#N(>sJEkQB^q(VJ8BaN@(5_TXp6`PYsO!=ezG}Na^91IkdJ7
+zmojmILVZn4FL<JHltAeKMEiJ6aACe6WYG^7iHxwwAP}s~0~pcYemk_0yJ0{jH!&)d
+z!kCQ%CRON1Or!Zj)W%dcPWEY;$A7!OF2U?YD3DmL3R$W7-<?degn(%yjDNbX{hN8p
+zr@dgC#?e<#Qn(yNjIV|>7?$TQA_}$PyHYDVUuot?fh3+?8UKo(?)StMHuyxB`%S@D
+z_Bfb(J6r~%H6=V2jY5C^Y)Wdp!RXa-^rS1GhCjKQ5+c*R%odmFYm4jja`ksXot~6C
+zxe`#Ow7B$_{6(qd5&T{Drtqu%lpm2a<dV}t+pgkJ@3<|-EO*E!$4Z3yP=F)+_8A99
+zwXHwte(>Ob2~+bIOPdk>WBEDbj*l72N7>rVCr=e4I>INg^-KHMVv0D7J9y4HWw_4d
+z9gO|<dn`*KkW<_*<XZlFwAibO`m<u_gIM;2UivzAEY;$(D^M|tlQ<v<(9yG1%{a43
+zZH{eE(n7*IMI$FRh@PDmvaSOBP}_$@V-2!N22i;ruk5Vrs`R{Pfa0HeXF!&Wgai->
+z1pcNr`!$n&=9{81^*uxC%&q1qgph0f*&LmNR&c;Xq8Eb~o&Q!&Z*Or_thZ-+k))8X
+zo`}ZrXdl{7@E+50pg%tR<r`jiOEeL6IBwmRaai213sb(fDU~$N&YXz17Jl{7EHsRL
+zUFXX2+lqvW4cnNuX1<i|ndD?&iwXXG9xpF1yC!d)7xLOUCR*k10|GuPP<8@B?2qk2
+zwx7<Zxoz+bS^nEEOd#jFqG!3eLwj)US0X|MeZ}^pD(A>`3IMiIK(TcG>A3sjsZ_H0
+zC&LhF{NxSDOSuK*G8r?Mo&sk^zNKZsHL1Il*M`niF8!~Y+K=TQMQ4nbqm(zM8#t7B
+z3s&79-*O9kZSxPSdRN(hat+w{Ia(vLb9h+Y^82>YPVR(Q@6#!|i2PrEKxgv7*?xR8
+zZr^*48uoj4%dyFgsy}%0cr~xCROj$e%PT-_xMST%eGR5$XPXdFqWQIU$3aqafv0X$
+zjt-W)XKBfQd~#w?0@8P9{<T~5^IR*ed$MsfP-6mSvnWecJO&(OT`gIgIie|lw0u?v
+zk6CIG{oEE)<_N?>-dVQb?S*Y<G<Imn!3{*&VTSlZk0L(xa@#i=r<7q>#Oohgs+&rW
+zJuhlIQ^mWf)aYPbT#HtJ=j<#xJ2jPeVQFd9Ze!CXVrXk`>QR)Ruu$bpQ^)rVfE9<J
+z`^i7rok^3T2}5Dh*yK|BwNLQG>?iB%L<l52Uu`VV*PcgkT5OX<;@_p;%J_$aCtD<~
+z4xqpCCy2z=$Va(!w4&2ZMYxG=AI5nk-4E!s%w25+z;$j&)<)FrsvW7Cl6sAtjnwOT
+zy`2}J;t1=%m=ET~#mH7-W~9_|`=e5MNQc$$TuFtOLm%E{){X_zG(RMi$a=Bgfit@m
+z@u}vKi2Tu&g@8r1?m5k<CR?V&>5$I{A=-oFNQO8I+lUr6w?u9fYJu!#9G~m@^$B|E
+zw)#+ya9a3fc4j{7$qo&pGB-%r_(8(PEH$OYHRYBS0@&m$@8S9DR%>?Ygr&aF>U`s9
+z32(n$C9TfvERo;!x37FOoDWzupgw>{+p@cQ%dAN<SX&Kdc#Ax4ojJ%Vi{j|NZ?J_h
+z)v<KALxQ8To!<Jc=;>JoROnfQ9O|<oUD^}+Pdw06s5QS+`n0g%jiN7n)3FJ?Ef(#O
+zu__L;@I)ka-BiiyE|3Qbd|S%s@$?jT^LOBed5p1t;k4<TEK#DONd=?A$(fl+6&o<>
+zpoxynv`0}<?`1V9NMC8nod@x-&nLbBtPXqXa5Z15aS`_l4x))Opl@ciD4x9j<af}Y
+zHMvoBmI_CmBhrLsLFyfpLGJB+&xLB+uqEuYFdTGQH+q>YcG^~&k_W0{^%iUVBw1Zv
+zCI=8XVS={cWrFqmNAZq}Ms@8mtGJ`~iP3o}f0JAZ+O^e1CL<b|I295*eBNil?m$&E
+zX_D*t@MKz7Qbo17SZ}2+3v!$vpz|?cufJ4eqe!0}WcsT5XVEWQt~j+4ApYj|*ACGG
+zs3huHSi;P6458fjpeabyr6H#{>{@<hws84#P_GY%6S#~%SY}L80l@T@C3T4c<dk=Y
+zHtR(QO0e0*^JV#-^d?d)xM8O%w4}L&($MNRJO^WNjfRZS(PKNrC5+(#?HBxC+n=#z
+zWq_DzUG(mr_i6pAZb9P|0c8eSA84?RCkGnu|LDP`wLJ+Whrgc(PXycT8@{<N5-1di
+zj7y%t%J_;kvIP{$D*!reiPd|s9I&t8Mc#owT0pyUqUs7R*JKI`Y;&f=FIL~Eh&eJ~
+zx>H?HXS|3i6l+e^u#<X0zH{#}2)7|<D%kN#ug~Ip8~J2;Kfep0NVmTJTAQN`CDvLb
+z50?I?FN5xS8Jo+z(D8RAH_tumd<zamE{9A2Xk<^X+4TgYR%~lfwyn#9^L2mSAecZ)
+z7BiE}0GLquPeHYj%iZP@lFu`FvRoVKh{sz9CL$a<Aa`HGYo6KGfNWL7BuFDOt=4=^
+z-yPi=d4N$#bYGjKru($G>>Pxu5h3}A5CRssU2$P1S)u6aD7~B9X+!Gq$a~I7+3^5A
+z=SeHMTlZq>sG(MLH+zx!V(`W<b<&%fDx-_DKckelNEm-rfuBfTn+F%Wd~*7J#>W|2
+z0Y+X3zH%g@6RQQtei8GPS`us;35>LFn>;DHz6-eA4697D81??`XNPM?4o_4?KhMpr
+z`I_dfzYx?3NeXH??_|0|T1OQ6EW;GzUh^N$?Aff`h%N&R=*?{!0U3g6pdN0lO4RgM
+z2woLcdKMZU4;add@9;Ck=0YXXDg^IK@_u6bJU9L9;AAC0>AG^?kC3x3MVT2bB@y64
+z_dzZZF0pbJzc{gCvECmcfp;ufE<sxkIb{vPJBL|V%;8=oot&k*rl7LB)*t6_x$QzC
+zYpg0{*0u%xY2lMS+hA|_@>}Cv37S*Is}2mlMYADz>tuajC)rg)H4Ay$H!bvwPY(8r
+z0a(WhApbCW6$iO^dXL!m&7?}xGz_*&Sa2LMKh6w_>mPZFYI@4^%SwyvKFIakzMM~O
+z?~ZWaF3RkA-xVWYMwYG>K>ikf757g1KJc1eEO+E8u4{MW&g|NlAN8;m<t?=%l9!t4
+zBA;u2ODQK_qPrY_s!4WvxlX_OLo@#-s@&%OM>Wn&!pLlz`yz}8(e5eULO|K((O(Mg
+z;ZbqT<%45}%iVu!r?#8?H@Pz3W)776D)9~U&x$hf_$-aeE9qDL_2b51b4O(0q~(&v
+zP4TMGs=1)Bz_3j1eG%fidA8U5BdEk2XVbN6$DzTV!EuP1kn_LQzu;B63Qg8$tbjyI
+zHUtIvd)F3V&tlf{HgCtpI#j3cVWK7lW$tqUo4db)JH45^O4%NY&R9JhL{Ro?17lyf
+zo6Bhu;`};yUK+*4g1648%`P<MoT(A)kWXClEZ{AW2MDxw?H~rbf-T-wn02Bj=y=Xy
+z4jr2`?}n_Urha14f6|3{TzghNPYcHvl+&%yhYh++QkO1#&pvVKxkL0U&`cmauB&V3
+z<$ZuhB$w$Rfg0f`aVcIm<&ly9_p;Yu9?tNIHD!*WHV&~~^Gm37Ju86x15V1$IKhe~
+z?mI*AeAZo1o(#bmdGx}@U~CFy{{Ic%!91hx%^D*PoxTMC004Il9_Ux;I==cJj=OIU
+
+diff --git a/assets/shellylogo.png b/assets/shellylogo.png
+deleted file mode 100644
+index e1d40f57b40789f730ae55354fe48642048390c6..0000000000000000000000000000000000000000
+GIT binary patch
+literal 0
+HcmV?d00001
+
+literal 40580
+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
+
+diff --git a/com.shellyorg.shelly-notifications.desktop b/com.shellyorg.shelly-notifications.desktop
+index 3ce4df0e..520ae77d 100644
+--- a/com.shellyorg.shelly-notifications.desktop
++++ b/com.shellyorg.shelly-notifications.desktop
+@@ -1,28 +1,29 @@
+ [Desktop Entry]
+-Name=Shelly Notifications
+-Name[fr]=Notifications Shelly
+-Name[sv]=Shelly-notiser
+-Name[it]=Notifiche Shelly
+-Name[ru]=Уведомления Shelly
+-Name[pl]=Powiadomienia Shelly
+-Name[id]=Notifikasi Shelly
+-Comment=Notification service for Shelly package manager
+-Comment[fr]=Service de notifications pour le gestionnaire de paquets Shelly
+-Comment[sv]=Notistjänst för pakethanteraren Shelly
+-Comment[it]=Servizio di notifica per il gestore pacchetti Shelly
+-Comment[ru]=Служба уведомлений менеджера пакетов Shelly
+-Comment[pl]=Usługa powiadomień dla menedżera pakietów Shelly
+-Comment[id]=Layanan notifikasi untuk pengelola paket Shelly
++Name=Radova Package Manager Notifications
++Name[fr]=Notifications Radova Package Manager
++Name[sv]=Radova Package Manager-notiser
++Name[it]=Notifiche Radova Package Manager
++Name[ru]=Уведомления Radova Package Manager
++Name[pl]=Powiadomienia Radova Package Manager
++Name[id]=Notifikasi Radova Package Manager
++Comment=Notification service for Radova Package Manager
++Comment[fr]=Service de notifications pour Radova Package Manager
++Comment[sv]=Notistjänst för Radova Package Manager
++Comment[it]=Servizio di notifica per Radova Package Manager
++Comment[ru]=Служба уведомлений для Radova Package Manager
++Comment[pl]=Usługa powiadomień dla Radova Package Manager
++Comment[id]=Layanan notifikasi untuk Radova Package Manager
+ Exec=/usr/bin/shelly-notifications
+-Icon=shelly-tray
++Icon=radova-tray
+ Type=Application
+ Categories=System;Utility;
+-Keywords=program;software;store;repository;package;add;install;uninstall;remove;update;apps;applications;flatpak;pacman;aur;appimage;
+-Keywords[fr]=programme;logiciel;magasin;dépôt;paquet;ajouter;installer;désinstaller;supprimer;mettre à jour;application;applications;flatpak;pacman;aur;appimage;
+-Keywords[sv]=program;software;store;repository;package;add;install;uninstall;remove;update;apps;applications;flatpak;pacman;aur;appimage;programvara;butik;förråd;paket;lägg till;installera;avinstallera;ta bort;uppdatera;appar;program;
+-Keywords[it]=program;software;store;repository;package;add;install;uninstall;remove;update;apps;applications;flatpak;pacman;aur;appimage;programma;pacchetto;aggiungi;installa;disinstalla;rimuovi;aggiorna;app;applicazioni;
+-Keywords[ru]=program;software;store;repository;package;add;install;uninstall;remove;update;apps;applications;flatpak;pacman;aur;appimage;программа;приложение;магазин;репозиторий;пакет;добавить;установить;удалить;обновить;приложения;
+-Keywords[pl]=program;software;store;repository;package;add;install;uninstall;remove;update;apps;applications;flatpak;pacman;aur;appimage;aplikacja;oprogramowanie;sklep;repozytorium;pakiet;dodaj;zainstaluj;odinstaluj;usuń;zaktualizuj;apki;aplikacje;
+-Keywords[id]=program;software;store;repository;package;add;install;uninstall;remove;update;apps;applications;flatpak;pacman;aur;appimage;perangkat lunak;toko;repositori;paket;tambah;pasang;copot;hapus;perbarui;pembaruan;aplikasi;
++Keywords=program;software;store;repository;package;add;install;uninstall;remove;update;apps;applications;flatpak;pacman;aur;appimage;radova;
++Keywords[fr]=programme;logiciel;magasin;dépôt;paquet;ajouter;installer;désinstaller;supprimer;mettre à jour;application;applications;flatpak;pacman;aur;appimage;radova;
++Keywords[sv]=program;software;store;repository;package;add;install;uninstall;remove;update;apps;applications;flatpak;pacman;aur;appimage;programvara;butik;förråd;paket;lägg till;installera;avinstallera;ta bort;uppdatera;appar;program;radova;
++Keywords[it]=program;software;store;repository;package;add;install;uninstall;remove;update;apps;applications;flatpak;pacman;aur;appimage;programma;pacchetto;aggiungi;installa;disinstalla;rimuovi;aggiorna;app;applicazioni;radova;
++Keywords[ru]=program;software;store;repository;package;add;install;uninstall;remove;update;apps;applications;flatpak;pacman;aur;appimage;программа;приложение;магазин;репозиторий;пакет;добавить;установить;удалить;обновить;приложения;radova;
++Keywords[pl]=program;software;store;repository;package;add;install;uninstall;remove;update;apps;applications;flatpak;pacman;aur;appimage;aplikacja;oprogramowanie;sklep;repozytorium;pakiet;dodaj;zainstaluj;odinstaluj;usuń;zaktualizuj;apki;aplikacje;radova;
++Keywords[id]=program;software;store;repository;package;add;install;uninstall;remove;update;apps;applications;flatpak;pacman;aur;appimage;perangkat lunak;toko;repositori;paket;tambah;pasang;copot;hapus;perbarui;pembaruan;aplikasi;radova;
+ Terminal=false
+ NoDisplay=true
++
+diff --git a/com.shellyorg.shelly.desktop b/com.shellyorg.shelly.desktop
+index 5fb43124..210b8d15 100644
+--- a/com.shellyorg.shelly.desktop
++++ b/com.shellyorg.shelly.desktop
+@@ -1,24 +1,24 @@
+ [Desktop Entry]
+-Name=Shelly
+-Name[sv]=Shelly
+-Comment=A Modern Arch Package Manager
+-Comment[fr]=Un gestionnaire de paquets moderne pour Arch Linux
+-Comment[sv]=En modern pakethanterare för Arch Linux
+-Comment[it]=Un gestore pacchetti moderno per Arch Linux
+-Comment[ru]=Современный менеджер пакетов для Arch
+-Comment[pl]=Nowoczesny menedżer pakietów Arch
+-Comment[id]=Pengelola paket modern untuk Arch Linux
++Name=Radova Package Manager
++Name[sv]=Radova Package Manager
++Comment=A Modern Package Manager for Radova
++Comment[fr]=Un gestionnaire de paquets moderne pour Radova
++Comment[sv]=En modern pakethanterare för Radova
++Comment[it]=Un gestore pacchetti moderno per Radova
++Comment[ru]=Современный менеджер пакетов для Radova
++Comment[pl]=Nowoczesny menedżer pakietów Radova
++Comment[id]=Pengelola paket modern untuk Radova
+ Exec=/usr/bin/shelly-ui %u
+-Icon=shelly
++Icon=radova
+ Type=Application
+ Categories=System;Utility;
+-Keywords=program;software;store;repository;package;add;install;uninstall;remove;update;apps;applications;flatpak;pacman;aur;appimage;
+-Keywords[fr]=programme;logiciel;boutique;dépôt;paquet;ajouter;installer;désinstaller;supprimer;mettre à jour;applications;flatpak;pacman;aur;appimage;
+-Keywords[sv]=program;software;store;repository;package;add;install;uninstall;remove;update;apps;applications;flatpak;pacman;aur;appimage;programvara;butik;förråd;paket;lägg till;installera;avinstallera;ta bort;uppdatera;appar;program;
+-Keywords[it]=program;software;store;repository;package;add;install;uninstall;remove;update;apps;applications;flatpak;pacman;aur;appimage;programma;pacchetto;aggiungi;installa;disinstalla;rimuovi;aggiorna;app;applicazioni;
+-Keywords[ru]=program;software;store;repository;package;add;install;uninstall;remove;update;apps;applications;flatpak;pacman;aur;appimage;программа;приложение;магазин;репозиторий;пакет;добавить;установить;удалить;обновить;приложения;
+-Keywords[pl]=program;software;store;repository;package;add;install;uninstall;remove;update;apps;applications;flatpak;pacman;aur;appimage;aplikacja;oprogramowanie;sklep;repozytorium;pakiet;dodaj;zainstaluj;odinstaluj;usuń;zaktualizuj;apki;aplikacje;
+-Keywords[id]=program;software;store;repository;package;add;install;uninstall;remove;update;apps;applications;flatpak;pacman;aur;appimage;perangkat lunak;toko;repositori;paket;tambah;pasang;copot;hapus;perbarui;pembaruan;aplikasi;
++Keywords=program;software;store;repository;package;add;install;uninstall;remove;update;apps;applications;flatpak;pacman;aur;appimage;radova;
++Keywords[fr]=programme;logiciel;boutique;dépôt;paquet;ajouter;installer;désinstaller;supprimer;mettre à jour;applications;flatpak;pacman;aur;appimage;radova;
++Keywords[sv]=program;software;store;repository;package;add;install;uninstall;remove;update;apps;applications;flatpak;pacman;aur;appimage;programvara;butik;förråd;paket;lägg till;installera;avinstallera;ta bort;uppdatera;appar;program;radova;
++Keywords[it]=program;software;store;repository;package;add;install;uninstall;remove;update;apps;applications;flatpak;pacman;aur;appimage;programma;pacchetto;aggiungi;installa;disinstalla;rimuovi;aggiorna;app;applicazioni;radova;
++Keywords[ru]=program;software;store;repository;package;add;install;uninstall;remove;update;apps;applications;flatpak;pacman;aur;appimage;программа;приложение;магазин;репозиторий;пакет;добавить;установить;удалить;обновить;приложения;radova;
++Keywords[pl]=program;software;store;repository;package;add;install;uninstall;remove;update;apps;applications;flatpak;pacman;aur;appimage;aplikacja;oprogramowanie;sklep;repozytorium;pakiet;dodaj;zainstaluj;odinstaluj;usuń;zaktualizuj;apki;aplikacje;radova;
++Keywords[id]=program;software;store;repository;package;add;install;uninstall;remove;update;apps;applications;flatpak;pacman;aur;appimage;perangkat lunak;toko;repositori;paket;tambah;pasang;copot;hapus;perbarui;pembaruan;aplikasi;radova;
+ MimeType=x-scheme-handler/appstream;x-scheme-handler/flatpak+https;application/vnd.flatpak.ref;application/vnd.flatpak;application/x-iso9660-appimage;application/vnd.appimage;
+ Terminal=false
+ X-GNOME-UsesNotifications=true
+@@ -56,3 +56,4 @@ Name[ru]=Удалить Flatpak
+ Name[pl]=Odinstaluj Flatpak
+ Icon=flatpak-symbolic
+ Exec=/usr/bin/shelly-ui --page flatpak-remove
++
+diff --git a/com.shellyorg.shelly.policy b/com.shellyorg.shelly.policy
+index 98cddaca..c41ac786 100644
+--- a/com.shellyorg.shelly.policy
++++ b/com.shellyorg.shelly.policy
+@@ -2,12 +2,12 @@
+ <!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+  "http://www.freedesktop.org/standards/PolicyKit/1.0/policyconfig.dtd">
+ <policyconfig>
+-  <vendor>Shelly</vendor>
++  <vendor>Radova</vendor>
+   <vendor_url>https://github.com/Seafoam-Labs/Shelly-ALPM</vendor_url>
+   <action id="com.shellyorg.shelly.pkexec.cli">
+-    <description>Run Shelly CLI as administrator</description>
+-    <message>Run Shelly CLI with administrator privileges.</message>
+-    <icon_name>shelly</icon_name>
++    <description>Run Radova Package Manager as administrator</description>
++    <message>Authentication is required to manage packages with Radova Package Manager.</message>
++    <icon_name>radova</icon_name>
+     <defaults>
+       <allow_any>auth_admin</allow_any>
+       <allow_inactive>auth_admin</allow_inactive>
+@@ -16,3 +16,4 @@
+     <annotate key="org.freedesktop.policykit.exec.path">/usr/bin/shelly</annotate>
+   </action>
+ </policyconfig>
++
