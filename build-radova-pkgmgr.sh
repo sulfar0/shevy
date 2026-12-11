@@ -161,3 +161,20 @@ revision="$(git -C "$SOURCE_DIR" rev-parse --short=12 HEAD)"
 printf '==> Building Radova packages from upstream commit %s...\n' "$revision"
 cd -- "$PACKAGE_DIR"
 makepkg -si --nocheck
+
+main_packages=("$PACKAGE_DIR"/shelly-git-[0-9]*.pkg.tar.zst)
+flatpak_packages=("$PACKAGE_DIR"/shelly-flatpak-backend-git-[0-9]*.pkg.tar.zst)
+if ((${#main_packages[@]} != 1)) || [[ ! -f "${main_packages[0]}" ]]; then
+  printf 'ERROR: Expected one shelly-git package from makepkg.\n' >&2
+  exit 1
+fi
+if ((${#flatpak_packages[@]} != 1)) || [[ ! -f "${flatpak_packages[0]}" ]]; then
+  printf 'ERROR: Expected one shelly-flatpak-backend-git package from makepkg.\n' >&2
+  exit 1
+fi
+
+MAIN_PACKAGE="$SCRIPT_DIR/radova-pkgmgr.pkg.tar.zst"
+FLATPAK_PACKAGE="$SCRIPT_DIR/radova-pkgmgr-flatpak.pkg.tar.zst"
+cp -f -- "${main_packages[0]}" "$MAIN_PACKAGE"
+cp -f -- "${flatpak_packages[0]}" "$FLATPAK_PACKAGE"
+printf '==> Saved packages:\n  %s\n  %s\n' "$MAIN_PACKAGE" "$FLATPAK_PACKAGE"
